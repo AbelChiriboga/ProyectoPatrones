@@ -1,0 +1,56 @@
+# Alternativa para una instalación separada. El entorno preparado patrones-semana3
+# usa docker-compose.yml y compose.env.local, con la API ejecutada en el host.
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: ${POSTGRES_USER:?Defina POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Defina POSTGRES_PASSWORD}
+    volumes:
+      - odoo-db-data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  odoo:
+    image: odoo:20.0
+    depends_on:
+      - db
+    ports:
+      - "127.0.0.1:8069:8069"
+    environment:
+      HOST: db
+      USER: ${POSTGRES_USER:?Defina POSTGRES_USER}
+      PASSWORD: ${POSTGRES_PASSWORD:?Defina POSTGRES_PASSWORD}
+    volumes:
+      - odoo-web-data:/var/lib/odoo
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: ../backend
+      dockerfile: Dockerfile
+    depends_on:
+      - odoo
+    ports:
+      - "${POS_LAN_IP:?Defina la IPv4 privada del servidor}:5038:5038"
+    environment:
+      DOTNET_ENVIRONMENT: Production
+      Kestrel__Endpoints__Http__Url: http://0.0.0.0:5038
+      Odoo__BaseUrl: http://odoo:8069
+      Odoo__Database: ${ODOO_DATABASE:?Defina ODOO_DATABASE}
+      Odoo__ApiKey: ${ODOO_API_KEY:?Defina ODOO_API_KEY}
+      Odoo__PosConfigId: ${ODOO_POS_CONFIG_ID:?Defina ODOO_POS_CONFIG_ID}
+      Jwt__Key: ${JWT_KEY:?Defina JWT_KEY}
+      Auth__Operators__0__Username: ${POS_OPERATOR_USERNAME:?Defina POS_OPERATOR_USERNAME}
+      Auth__Operators__0__Password: ${POS_OPERATOR_PASSWORD:?Defina POS_OPERATOR_PASSWORD}
+      Auth__Operators__0__Role: ${POS_OPERATOR_ROLE:?Defina POS_OPERATOR_ROLE como Admin o Cashier}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:?Defina los orígenes exactos del frontend}
+      Sales__JournalPath: /var/lib/pos-operations
+    volumes:
+      - pos-operations:/var/lib/pos-operations
+    restart: unless-stopped
+
+volumes:
+  odoo-db-data:
+  odoo-web-data:
+  pos-operations:

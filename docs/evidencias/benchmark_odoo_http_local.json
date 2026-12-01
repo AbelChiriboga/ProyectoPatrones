@@ -1,0 +1,390 @@
+{
+  "utc": "2026-11-23T22:49:14.041552+00:00",
+  "scope": "HTTP local sobre Odoo 20, POS estable sin carga masiva",
+  "threshold_ms": 1000,
+  "catalog_page_size_observed": 4,
+  "admin_present": false,
+  "method": "Latencia total de cliente por petición, tamaño del JSON sin cabeceras. Primera y cuatro repeticiones; caché fría no controlada. P95 nearest-rank.",
+  "limitations": [
+    "No verifica el rendimiento sobre 1M ni sobre LAN.",
+    "Cliente positivo requiere un contacto elegible."
+  ],
+  "cases": {
+    "producto_codigo_exacto": {
+      "samples": [
+        {
+          "run": 1,
+          "http_status": 200,
+          "ms": 34.126,
+          "rows": 1,
+          "bytes": 107,
+          "valid": true
+        },
+        {
+          "run": 2,
+          "http_status": 200,
+          "ms": 33.509,
+          "rows": 1,
+          "bytes": 107,
+          "valid": true
+        },
+        {
+          "run": 3,
+          "http_status": 200,
+          "ms": 56.426,
+          "rows": 1,
+          "bytes": 107,
+          "valid": true
+        },
+        {
+          "run": 4,
+          "http_status": 200,
+          "ms": 30.335,
+          "rows": 1,
+          "bytes": 107,
+          "valid": true
+        },
+        {
+          "run": 5,
+          "http_status": 200,
+          "ms": 44.295,
+          "rows": 1,
+          "bytes": 107,
+          "valid": true
+        }
+      ],
+      "max_ms": 56.426,
+      "p95_nearest_rank_ms": 56.426,
+      "valid_under_1000_ms": true
+    },
+    "producto_nombre_parcial": {
+      "samples": [
+        {
+          "run": 1,
+          "http_status": 200,
+          "ms": 46.885,
+          "rows": 1,
+          "bytes": 107,
+          "valid": true
+        },
+        {
+          "run": 2,
+          "http_status": 200,
+          "ms": 47.509,
+          "rows": 1,
+          "bytes": 107,
+          "valid": true
+        },
+        {
+          "run": 3,
+          "http_status": 200,
+          "ms": 47.703,
+          "rows": 1,
+          "bytes": 107,
+          "valid": true
+        },
+        {
+          "run": 4,
+          "http_status": 200,
+          "ms": 37.429,
+          "rows": 1,
+          "bytes": 107,
+          "valid": true
+        },
+        {
+          "run": 5,
+          "http_status": 200,
+          "ms": 68.653,
+          "rows": 1,
+          "bytes": 107,
+          "valid": true
+        }
+      ],
+      "max_ms": 68.653,
+      "p95_nearest_rank_ms": 68.653,
+      "valid_under_1000_ms": true
+    },
+    "producto_sin_coincidencia": {
+      "samples": [
+        {
+          "run": 1,
+          "http_status": 200,
+          "ms": 36.187,
+          "rows": 0,
+          "bytes": 2,
+          "valid": true
+        },
+        {
+          "run": 2,
+          "http_status": 200,
+          "ms": 41.302,
+          "rows": 0,
+          "bytes": 2,
+          "valid": true
+        },
+        {
+          "run": 3,
+          "http_status": 200,
+          "ms": 25.866,
+          "rows": 0,
+          "bytes": 2,
+          "valid": true
+        },
+        {
+          "run": 4,
+          "http_status": 200,
+          "ms": 28.245,
+          "rows": 0,
+          "bytes": 2,
+          "valid": true
+        },
+        {
+          "run": 5,
+          "http_status": 200,
+          "ms": 47.76,
+          "rows": 0,
+          "bytes": 2,
+          "valid": true
+        }
+      ],
+      "max_ms": 47.76,
+      "p95_nearest_rank_ms": 47.76,
+      "valid_under_1000_ms": true
+    },
+    "cliente_sin_coincidencia": {
+      "samples": [
+        {
+          "run": 1,
+          "http_status": 200,
+          "ms": 74.373,
+          "rows": 0,
+          "bytes": 2,
+          "valid": true
+        },
+        {
+          "run": 2,
+          "http_status": 200,
+          "ms": 62.035,
+          "rows": 0,
+          "bytes": 2,
+          "valid": true
+        },
+        {
+          "run": 3,
+          "http_status": 200,
+          "ms": 53.081,
+          "rows": 0,
+          "bytes": 2,
+          "valid": true
+        },
+        {
+          "run": 4,
+          "http_status": 200,
+          "ms": 46.85,
+          "rows": 0,
+          "bytes": 2,
+          "valid": true
+        },
+        {
+          "run": 5,
+          "http_status": 200,
+          "ms": 55.076,
+          "rows": 0,
+          "bytes": 2,
+          "valid": true
+        }
+      ],
+      "max_ms": 74.373,
+      "p95_nearest_rank_ms": 74.373,
+      "valid_under_1000_ms": true
+    },
+    "historial_referencia": {
+      "samples": [
+        {
+          "run": 1,
+          "http_status": 200,
+          "ms": 101.277,
+          "rows": 1,
+          "bytes": 177,
+          "valid": true
+        },
+        {
+          "run": 2,
+          "http_status": 200,
+          "ms": 53.601,
+          "rows": 1,
+          "bytes": 177,
+          "valid": true
+        },
+        {
+          "run": 3,
+          "http_status": 200,
+          "ms": 40.114,
+          "rows": 1,
+          "bytes": 177,
+          "valid": true
+        },
+        {
+          "run": 4,
+          "http_status": 200,
+          "ms": 45.733,
+          "rows": 1,
+          "bytes": 177,
+          "valid": true
+        },
+        {
+          "run": 5,
+          "http_status": 200,
+          "ms": 45.747,
+          "rows": 1,
+          "bytes": 177,
+          "valid": true
+        }
+      ],
+      "max_ms": 101.277,
+      "p95_nearest_rank_ms": 101.277,
+      "valid_under_1000_ms": true
+    },
+    "historial_cursor_sin_duplicados": {
+      "samples": [
+        {
+          "run": 1,
+          "http_status": 200,
+          "ms": 5.868,
+          "rows": 0,
+          "bytes": 48,
+          "valid": true
+        },
+        {
+          "run": 2,
+          "http_status": 200,
+          "ms": 16.442,
+          "rows": 0,
+          "bytes": 48,
+          "valid": true
+        },
+        {
+          "run": 3,
+          "http_status": 200,
+          "ms": 28.622,
+          "rows": 0,
+          "bytes": 48,
+          "valid": true
+        },
+        {
+          "run": 4,
+          "http_status": 200,
+          "ms": 20.096,
+          "rows": 0,
+          "bytes": 48,
+          "valid": true
+        },
+        {
+          "run": 5,
+          "http_status": 200,
+          "ms": 6.94,
+          "rows": 0,
+          "bytes": 48,
+          "valid": true
+        }
+      ],
+      "max_ms": 28.622,
+      "p95_nearest_rank_ms": 28.622,
+      "valid_under_1000_ms": true
+    },
+    "detalle_p09": {
+      "samples": [
+        {
+          "run": 1,
+          "http_status": 200,
+          "ms": 99.87,
+          "rows": 1,
+          "bytes": 425,
+          "valid": true
+        },
+        {
+          "run": 2,
+          "http_status": 200,
+          "ms": 103.065,
+          "rows": 1,
+          "bytes": 425,
+          "valid": true
+        },
+        {
+          "run": 3,
+          "http_status": 200,
+          "ms": 98.279,
+          "rows": 1,
+          "bytes": 425,
+          "valid": true
+        },
+        {
+          "run": 4,
+          "http_status": 200,
+          "ms": 99.015,
+          "rows": 1,
+          "bytes": 425,
+          "valid": true
+        },
+        {
+          "run": 5,
+          "http_status": 200,
+          "ms": 96.421,
+          "rows": 1,
+          "bytes": 425,
+          "valid": true
+        }
+      ],
+      "max_ms": 103.065,
+      "p95_nearest_rank_ms": 103.065,
+      "valid_under_1000_ms": true
+    },
+    "cotizacion": {
+      "samples": [
+        {
+          "run": 1,
+          "http_status": 200,
+          "ms": 279.027,
+          "rows": 2,
+          "bytes": 292,
+          "valid": true
+        },
+        {
+          "run": 2,
+          "http_status": 200,
+          "ms": 249.017,
+          "rows": 2,
+          "bytes": 292,
+          "valid": true
+        },
+        {
+          "run": 3,
+          "http_status": 200,
+          "ms": 216.514,
+          "rows": 2,
+          "bytes": 292,
+          "valid": true
+        },
+        {
+          "run": 4,
+          "http_status": 200,
+          "ms": 233.23,
+          "rows": 2,
+          "bytes": 292,
+          "valid": true
+        },
+        {
+          "run": 5,
+          "http_status": 200,
+          "ms": 211.516,
+          "rows": 2,
+          "bytes": 292,
+          "valid": true
+        }
+      ],
+      "max_ms": 279.027,
+      "p95_nearest_rank_ms": 279.027,
+      "valid_under_1000_ms": true
+    }
+  }
+}

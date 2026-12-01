@@ -1,0 +1,2573 @@
+{
+  "project": "patrones-defensa06-odoo",
+  "database": "pos_defense06_pilot",
+  "utc": "2026-11-24T04:10:15.178692+00:00",
+  "port_scope": "Windows loopback",
+  "odoo": "http://127.0.0.1:18069",
+  "api": "http://127.0.0.1:15049",
+  "frontend": "http://127.0.0.1:15173",
+  "counts": {
+    "product.product": 200,
+    "res.partner": 200,
+    "pos.order": 20,
+    "pos.order.line": 20,
+    "pos.payment": 20,
+    "product.product_con_barcode": 200,
+    "res.partner_con_referencia": 200
+  },
+  "database_bytes": 52288535,
+  "boxes": 2,
+  "opened_sessions": 2,
+  "orders_created_this_run": 0,
+  "existing_orders_before": 20,
+  "verified_unique_orders": 20,
+  "report": {
+    "total_orders": 20,
+    "total": 437.0,
+    "currency": "USD",
+    "by_box": [
+      {
+        "orders": 10,
+        "total": 218.5
+      },
+      {
+        "orders": 10,
+        "total": 218.5
+      }
+    ],
+    "by_method": [
+      {
+        "payments": 10,
+        "total": 218.5
+      },
+      {
+        "payments": 10,
+        "total": 218.5
+      }
+    ],
+    "verified_against_json2": true
+  },
+  "threshold_ms": 1000,
+  "frontend_terminal_smoke": {
+    "requests": {
+      "react": {
+        "status": 200,
+        "elapsed_ms": 30.801
+      },
+      "api_module": {
+        "status": 200,
+        "elapsed_ms": 87.172
+      },
+      "api_protected": {
+        "status": 401,
+        "elapsed_ms": 14.534
+      },
+      "api_loopback": {
+        "status": 401,
+        "elapsed_ms": 7.084
+      },
+      "openapi": {
+        "status": 404,
+        "elapsed_ms": 3.402
+      },
+      "swagger": {
+        "status": 404,
+        "elapsed_ms": 2.893
+      },
+      "cors": [
+        {
+          "origin": "http://127.0.0.1:15173",
+          "status": 204,
+          "allowed_origin": "http://127.0.0.1:15173",
+          "elapsed_ms": 5.192
+        },
+        {
+          "origin": "http://127.0.0.1:5173",
+          "status": 204,
+          "allowed_origin": null,
+          "elapsed_ms": 3.567
+        }
+      ]
+    },
+    "effective_frontend_api": "http://127.0.0.1:15049",
+    "bindings": {
+      "api_listeners": [
+        "127.0.0.1"
+      ],
+      "frontend_listeners": [
+        "127.0.0.1"
+      ],
+      "odoo_listeners": [
+        "127.0.0.1"
+      ],
+      "postgres_docker_published": false
+    }
+  },
+  "demo_role_logins": [
+    {
+      "role": "Admin",
+      "status": 200,
+      "elapsed_ms": 182.559
+    },
+    {
+      "role": "Cashier",
+      "status": 200,
+      "elapsed_ms": 10.325
+    },
+    {
+      "role": "Cashier",
+      "status": 200,
+      "elapsed_ms": 6.981
+    }
+  ],
+  "json2": {
+    "cliente_nombre": {
+      "expected_status": 200,
+      "warmup": {
+        "status": 200,
+        "elapsed_ms": 60.638,
+        "bytes": 12,
+        "valid": true,
+        "rows": 1
+      },
+      "sample_count": 5,
+      "samples": [
+        {
+          "status": 200,
+          "elapsed_ms": 30.211,
+          "bytes": 12,
+          "valid": true,
+          "rows": 1
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 47.314,
+          "bytes": 12,
+          "valid": true,
+          "rows": 1
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 29.635,
+          "bytes": 12,
+          "valid": true,
+          "rows": 1
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 43.921,
+          "bytes": 12,
+          "valid": true,
+          "rows": 1
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 34.417,
+          "bytes": 12,
+          "valid": true,
+          "rows": 1
+        }
+      ],
+      "p50_ms": 34.417,
+      "p95_ms": 47.314,
+      "max_ms": 47.314,
+      "errors": 0
+    },
+    "cliente_referencia": {
+      "expected_status": 200,
+      "warmup": {
+        "status": 200,
+        "elapsed_ms": 32.796,
+        "bytes": 12,
+        "valid": true,
+        "rows": 1
+      },
+      "sample_count": 5,
+      "samples": [
+        {
+          "status": 200,
+          "elapsed_ms": 37.68,
+          "bytes": 12,
+          "valid": true,
+          "rows": 1
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 47.794,
+          "bytes": 12,
+          "valid": true,
+          "rows": 1
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 30.666,
+          "bytes": 12,
+          "valid": true,
+          "rows": 1
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 38.501,
+          "bytes": 12,
+          "valid": true,
+          "rows": 1
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 38.824,
+          "bytes": 12,
+          "valid": true,
+          "rows": 1
+        }
+      ],
+      "p50_ms": 38.501,
+      "p95_ms": 47.794,
+      "max_ms": 47.794,
+      "errors": 0
+    },
+    "producto_codigo": {
+      "expected_status": 200,
+      "warmup": {
+        "status": 200,
+        "elapsed_ms": 28.838,
+        "bytes": 12,
+        "valid": true,
+        "rows": 1
+      },
+      "sample_count": 5,
+      "samples": [
+        {
+          "status": 200,
+          "elapsed_ms": 32.826,
+          "bytes": 12,
+          "valid": true,
+          "rows": 1
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 32.293,
+          "bytes": 12,
+          "valid": true,
+          "rows": 1
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 47.462,
+          "bytes": 12,
+          "valid": true,
+          "rows": 1
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 49.562,
+          "bytes": 12,
+          "valid": true,
+          "rows": 1
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 33.363,
+          "bytes": 12,
+          "valid": true,
+          "rows": 1
+        }
+      ],
+      "p50_ms": 33.363,
+      "p95_ms": 49.562,
+      "max_ms": 49.562,
+      "errors": 0
+    },
+    "producto_barcode": {
+      "expected_status": 200,
+      "warmup": {
+        "status": 200,
+        "elapsed_ms": 25.346,
+        "bytes": 12,
+        "valid": true,
+        "rows": 1
+      },
+      "sample_count": 5,
+      "samples": [
+        {
+          "status": 200,
+          "elapsed_ms": 41.116,
+          "bytes": 12,
+          "valid": true,
+          "rows": 1
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 30.61,
+          "bytes": 12,
+          "valid": true,
+          "rows": 1
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 30.796,
+          "bytes": 12,
+          "valid": true,
+          "rows": 1
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 29.351,
+          "bytes": 12,
+          "valid": true,
+          "rows": 1
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 33.232,
+          "bytes": 12,
+          "valid": true,
+          "rows": 1
+        }
+      ],
+      "p50_ms": 30.796,
+      "p95_ms": 41.116,
+      "max_ms": 41.116,
+      "errors": 0
+    }
+  },
+  "http": {
+    "caja_1_v1_historial_propietario": {
+      "expected_status": 200,
+      "warmup": {
+        "status": 200,
+        "elapsed_ms": 278.528,
+        "bytes": 183,
+        "valid": true,
+        "rows": 1
+      },
+      "sample_count": 5,
+      "samples": [
+        {
+          "status": 200,
+          "elapsed_ms": 113.54,
+          "bytes": 183,
+          "valid": true,
+          "rows": 1
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 127.486,
+          "bytes": 183,
+          "valid": true,
+          "rows": 1
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 101.83,
+          "bytes": 183,
+          "valid": true,
+          "rows": 1
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 108.122,
+          "bytes": 183,
+          "valid": true,
+          "rows": 1
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 137.192,
+          "bytes": 183,
+          "valid": true,
+          "rows": 1
+        }
+      ],
+      "p50_ms": 113.54,
+      "p95_ms": 137.192,
+      "max_ms": 137.192,
+      "errors": 0
+    },
+    "caja_1_v1_historial_otro": {
+      "expected_status": 200,
+      "warmup": {
+        "status": 200,
+        "elapsed_ms": 95.817,
+        "bytes": 48,
+        "valid": true,
+        "rows": 0
+      },
+      "sample_count": 5,
+      "samples": [
+        {
+          "status": 200,
+          "elapsed_ms": 115.342,
+          "bytes": 48,
+          "valid": true,
+          "rows": 0
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 85.883,
+          "bytes": 48,
+          "valid": true,
+          "rows": 0
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 122.443,
+          "bytes": 48,
+          "valid": true,
+          "rows": 0
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 107.359,
+          "bytes": 48,
+          "valid": true,
+          "rows": 0
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 87.134,
+          "bytes": 48,
+          "valid": true,
+          "rows": 0
+        }
+      ],
+      "p50_ms": 107.359,
+      "p95_ms": 122.443,
+      "max_ms": 122.443,
+      "errors": 0
+    },
+    "caja_1_v1_detalle_propietario": {
+      "expected_status": 200,
+      "warmup": {
+        "status": 200,
+        "elapsed_ms": 300.464,
+        "bytes": 340,
+        "valid": true,
+        "rows": 1
+      },
+      "sample_count": 5,
+      "samples": [
+        {
+          "status": 200,
+          "elapsed_ms": 203.851,
+          "bytes": 340,
+          "valid": true,
+          "rows": 1
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 194.78,
+          "bytes": 340,
+          "valid": true,
+          "rows": 1
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 195.531,
+          "bytes": 340,
+          "valid": true,
+          "rows": 1
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 193.072,
+          "bytes": 340,
+          "valid": true,
+          "rows": 1
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 172.083,
+          "bytes": 340,
+          "valid": true,
+          "rows": 1
+        }
+      ],
+      "p50_ms": 194.78,
+      "p95_ms": 203.851,
+      "max_ms": 203.851,
+      "errors": 0
+    },
+    "caja_1_v1_detalle_otro": {
+      "expected_status": 404,
+      "warmup": {
+        "status": 404,
+        "elapsed_ms": 90.818,
+        "bytes": 231,
+        "valid": true,
+        "rows": null
+      },
+      "sample_count": 5,
+      "samples": [
+        {
+          "status": 404,
+          "elapsed_ms": 91.087,
+          "bytes": 231,
+          "valid": true,
+          "rows": null
+        },
+        {
+          "status": 404,
+          "elapsed_ms": 78.703,
+          "bytes": 231,
+          "valid": true,
+          "rows": null
+        },
+        {
+          "status": 404,
+          "elapsed_ms": 75.015,
+          "bytes": 231,
+          "valid": true,
+          "rows": null
+        },
+        {
+          "status": 404,
+          "elapsed_ms": 77.134,
+          "bytes": 231,
+          "valid": true,
+          "rows": null
+        },
+        {
+          "status": 404,
+          "elapsed_ms": 94.525,
+          "bytes": 231,
+          "valid": true,
+          "rows": null
+        }
+      ],
+      "p50_ms": 78.703,
+      "p95_ms": 94.525,
+      "max_ms": 94.525,
+      "errors": 0
+    },
+    "caja_1_v1_operacion_propietario": {
+      "expected_status": 200,
+      "warmup": {
+        "status": 200,
+        "elapsed_ms": 11.014,
+        "bytes": 423,
+        "valid": true,
+        "rows": 1
+      },
+      "sample_count": 5,
+      "samples": [
+        {
+          "status": 200,
+          "elapsed_ms": 10.988,
+          "bytes": 423,
+          "valid": true,
+          "rows": 1
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 21.365,
+          "bytes": 423,
+          "valid": true,
+          "rows": 1
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 9.18,
+          "bytes": 423,
+          "valid": true,
+          "rows": 1
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 25.42,
+          "bytes": 423,
+          "valid": true,
+          "rows": 1
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 7.692,
+          "bytes": 423,
+          "valid": true,
+          "rows": 1
+        }
+      ],
+      "p50_ms": 10.988,
+      "p95_ms": 25.42,
+      "max_ms": 25.42,
+      "errors": 0
+    },
+    "caja_1_v1_operacion_otro": {
+      "expected_status": 404,
+      "warmup": {
+        "status": 404,
+        "elapsed_ms": 25.553,
+        "bytes": 240,
+        "valid": true,
+        "rows": null
+      },
+      "sample_count": 5,
+      "samples": [
+        {
+          "status": 404,
+          "elapsed_ms": 24.398,
+          "bytes": 240,
+          "valid": true,
+          "rows": null
+        },
+        {
+          "status": 404,
+          "elapsed_ms": 21.237,
+          "bytes": 240,
+          "valid": true,
+          "rows": null
+        },
+        {
+          "status": 404,
+          "elapsed_ms": 22.74,
+          "bytes": 240,
+          "valid": true,
+          "rows": null
+        },
+        {
+          "status": 404,
+          "elapsed_ms": 7.85,
+          "bytes": 240,
+          "valid": true,
+          "rows": null
+        },
+        {
+          "status": 404,
+          "elapsed_ms": 6.956,
+          "bytes": 240,
+          "valid": true,
+          "rows": null
+        }
+      ],
+      "p50_ms": 21.237,
+      "p95_ms": 24.398,
+      "max_ms": 24.398,
+      "errors": 0
+    },
+    "caja_1_legacy_historial_propietario": {
+      "expected_status": 200,
+      "warmup": {
+        "status": 200,
+        "elapsed_ms": 83.388,
+        "bytes": 183,
+        "valid": true,
+        "rows": 1
+      },
+      "sample_count": 5,
+      "samples": [
+        {
+          "status": 200,
+          "elapsed_ms": 77.631,
+          "bytes": 183,
+          "valid": true,
+          "rows": 1
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 74.193,
+          "bytes": 183,
+          "valid": true,
+          "rows": 1
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 113.26,
+          "bytes": 183,
+          "valid": true,
+          "rows": 1
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 96.852,
+          "bytes": 183,
+          "valid": true,
+          "rows": 1
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 85.135,
+          "bytes": 183,
+          "valid": true,
+          "rows": 1
+        }
+      ],
+      "p50_ms": 85.135,
+      "p95_ms": 113.26,
+      "max_ms": 113.26,
+      "errors": 0
+    },
+    "caja_1_legacy_historial_otro": {
+      "expected_status": 200,
+      "warmup": {
+        "status": 200,
+        "elapsed_ms": 129.761,
+        "bytes": 48,
+        "valid": true,
+        "rows": 0
+      },
+      "sample_count": 5,
+      "samples": [
+        {
+          "status": 200,
+          "elapsed_ms": 109.38,
+          "bytes": 48,
+          "valid": true,
+          "rows": 0
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 92.315,
+          "bytes": 48,
+          "valid": true,
+          "rows": 0
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 74.844,
+          "bytes": 48,
+          "valid": true,
+          "rows": 0
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 87.662,
+          "bytes": 48,
+          "valid": true,
+          "rows": 0
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 110.793,
+          "bytes": 48,
+          "valid": true,
+          "rows": 0
+        }
+      ],
+      "p50_ms": 92.315,
+      "p95_ms": 110.793,
+      "max_ms": 110.793,
+      "errors": 0
+    },
+    "caja_1_legacy_detalle_propietario": {
+      "expected_status": 200,
+      "warmup": {
+        "status": 200,
+        "elapsed_ms": 150.446,
+        "bytes": 340,
+        "valid": true,
+        "rows": 1
+      },
+      "sample_count": 5,
+      "samples": [
+        {
+          "status": 200,
+          "elapsed_ms": 135.917,
+          "bytes": 340,
+          "valid": true,
+          "rows": 1
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 116.377,
+          "bytes": 340,
+          "valid": true,
+          "rows": 1
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 197.881,
+          "bytes": 340,
+          "valid": true,
+          "rows": 1
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 177.557,
+          "bytes": 340,
+          "valid": true,
+          "rows": 1
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 188.378,
+          "bytes": 340,
+          "valid": true,
+          "rows": 1
+        }
+      ],
+      "p50_ms": 177.557,
+      "p95_ms": 197.881,
+      "max_ms": 197.881,
+      "errors": 0
+    },
+    "caja_1_legacy_detalle_otro": {
+      "expected_status": 404,
+      "warmup": {
+        "status": 404,
+        "elapsed_ms": 58.899,
+        "bytes": 231,
+        "valid": true,
+        "rows": null
+      },
+      "sample_count": 5,
+      "samples": [
+        {
+          "status": 404,
+          "elapsed_ms": 51.236,
+          "bytes": 231,
+          "valid": true,
+          "rows": null
+        },
+        {
+          "status": 404,
+          "elapsed_ms": 64.913,
+          "bytes": 231,
+          "valid": true,
+          "rows": null
+        },
+        {
+          "status": 404,
+          "elapsed_ms": 48.023,
+          "bytes": 231,
+          "valid": true,
+          "rows": null
+        },
+        {
+          "status": 404,
+          "elapsed_ms": 68.037,
+          "bytes": 231,
+          "valid": true,
+          "rows": null
+        },
+        {
+          "status": 404,
+          "elapsed_ms": 44.083,
+          "bytes": 231,
+          "valid": true,
+          "rows": null
+        }
+      ],
+      "p50_ms": 51.236,
+      "p95_ms": 68.037,
+      "max_ms": 68.037,
+      "errors": 0
+    },
+    "caja_1_legacy_operacion_propietario": {
+      "expected_status": 200,
+      "warmup": {
+        "status": 200,
+        "elapsed_ms": 23.392,
+        "bytes": 423,
+        "valid": true,
+        "rows": 1
+      },
+      "sample_count": 5,
+      "samples": [
+        {
+          "status": 200,
+          "elapsed_ms": 8.65,
+          "bytes": 423,
+          "valid": true,
+          "rows": 1
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 7.853,
+          "bytes": 423,
+          "valid": true,
+          "rows": 1
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 7.094,
+          "bytes": 423,
+          "valid": true,
+          "rows": 1
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 23.527,
+          "bytes": 423,
+          "valid": true,
+          "rows": 1
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 8.643,
+          "bytes": 423,
+          "valid": true,
+          "rows": 1
+        }
+      ],
+      "p50_ms": 8.643,
+      "p95_ms": 23.527,
+      "max_ms": 23.527,
+      "errors": 0
+    },
+    "caja_1_legacy_operacion_otro": {
+      "expected_status": 404,
+      "warmup": {
+        "status": 404,
+        "elapsed_ms": 6.752,
+        "bytes": 240,
+        "valid": true,
+        "rows": null
+      },
+      "sample_count": 5,
+      "samples": [
+        {
+          "status": 404,
+          "elapsed_ms": 19.478,
+          "bytes": 240,
+          "valid": true,
+          "rows": null
+        },
+        {
+          "status": 404,
+          "elapsed_ms": 8.279,
+          "bytes": 240,
+          "valid": true,
+          "rows": null
+        },
+        {
+          "status": 404,
+          "elapsed_ms": 6.272,
+          "bytes": 240,
+          "valid": true,
+          "rows": null
+        },
+        {
+          "status": 404,
+          "elapsed_ms": 7.241,
+          "bytes": 240,
+          "valid": true,
+          "rows": null
+        },
+        {
+          "status": 404,
+          "elapsed_ms": 23.804,
+          "bytes": 240,
+          "valid": true,
+          "rows": null
+        }
+      ],
+      "p50_ms": 8.279,
+      "p95_ms": 23.804,
+      "max_ms": 23.804,
+      "errors": 0
+    },
+    "historial_primera_pagina_caja_1": {
+      "expected_status": 200,
+      "warmup": {
+        "status": 200,
+        "elapsed_ms": 59.603,
+        "bytes": 314,
+        "valid": true,
+        "rows": 2
+      },
+      "sample_count": 5,
+      "samples": [
+        {
+          "status": 200,
+          "elapsed_ms": 107.931,
+          "bytes": 314,
+          "valid": true,
+          "rows": 2
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 70.14,
+          "bytes": 314,
+          "valid": true,
+          "rows": 2
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 58.028,
+          "bytes": 314,
+          "valid": true,
+          "rows": 2
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 115.104,
+          "bytes": 314,
+          "valid": true,
+          "rows": 2
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 130.325,
+          "bytes": 314,
+          "valid": true,
+          "rows": 2
+        }
+      ],
+      "p50_ms": 107.931,
+      "p95_ms": 130.325,
+      "max_ms": 130.325,
+      "errors": 0
+    },
+    "historial_cursor_caja_1": {
+      "expected_status": 200,
+      "warmup": {
+        "status": 200,
+        "elapsed_ms": 104.072,
+        "bytes": 313,
+        "valid": true,
+        "rows": 2
+      },
+      "sample_count": 5,
+      "samples": [
+        {
+          "status": 200,
+          "elapsed_ms": 60.777,
+          "bytes": 313,
+          "valid": true,
+          "rows": 2
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 123.61,
+          "bytes": 313,
+          "valid": true,
+          "rows": 2
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 68.752,
+          "bytes": 313,
+          "valid": true,
+          "rows": 2
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 129.388,
+          "bytes": 313,
+          "valid": true,
+          "rows": 2
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 61.953,
+          "bytes": 313,
+          "valid": true,
+          "rows": 2
+        }
+      ],
+      "p50_ms": 68.752,
+      "p95_ms": 129.388,
+      "max_ms": 129.388,
+      "errors": 0
+    },
+    "caja_2_v1_historial_propietario": {
+      "expected_status": 200,
+      "warmup": {
+        "status": 200,
+        "elapsed_ms": 215.441,
+        "bytes": 183,
+        "valid": true,
+        "rows": 1
+      },
+      "sample_count": 5,
+      "samples": [
+        {
+          "status": 200,
+          "elapsed_ms": 63.934,
+          "bytes": 183,
+          "valid": true,
+          "rows": 1
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 91.375,
+          "bytes": 183,
+          "valid": true,
+          "rows": 1
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 127.977,
+          "bytes": 183,
+          "valid": true,
+          "rows": 1
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 66.683,
+          "bytes": 183,
+          "valid": true,
+          "rows": 1
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 101.492,
+          "bytes": 183,
+          "valid": true,
+          "rows": 1
+        }
+      ],
+      "p50_ms": 91.375,
+      "p95_ms": 127.977,
+      "max_ms": 127.977,
+      "errors": 0
+    },
+    "caja_2_v1_historial_otro": {
+      "expected_status": 200,
+      "warmup": {
+        "status": 200,
+        "elapsed_ms": 64.751,
+        "bytes": 48,
+        "valid": true,
+        "rows": 0
+      },
+      "sample_count": 5,
+      "samples": [
+        {
+          "status": 200,
+          "elapsed_ms": 84.296,
+          "bytes": 48,
+          "valid": true,
+          "rows": 0
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 101.892,
+          "bytes": 48,
+          "valid": true,
+          "rows": 0
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 101.53,
+          "bytes": 48,
+          "valid": true,
+          "rows": 0
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 66.182,
+          "bytes": 48,
+          "valid": true,
+          "rows": 0
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 54.982,
+          "bytes": 48,
+          "valid": true,
+          "rows": 0
+        }
+      ],
+      "p50_ms": 84.296,
+      "p95_ms": 101.892,
+      "max_ms": 101.892,
+      "errors": 0
+    },
+    "caja_2_v1_detalle_propietario": {
+      "expected_status": 200,
+      "warmup": {
+        "status": 200,
+        "elapsed_ms": 182.157,
+        "bytes": 340,
+        "valid": true,
+        "rows": 1
+      },
+      "sample_count": 5,
+      "samples": [
+        {
+          "status": 200,
+          "elapsed_ms": 117.594,
+          "bytes": 340,
+          "valid": true,
+          "rows": 1
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 188.746,
+          "bytes": 340,
+          "valid": true,
+          "rows": 1
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 170.464,
+          "bytes": 340,
+          "valid": true,
+          "rows": 1
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 121.617,
+          "bytes": 340,
+          "valid": true,
+          "rows": 1
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 184.803,
+          "bytes": 340,
+          "valid": true,
+          "rows": 1
+        }
+      ],
+      "p50_ms": 170.464,
+      "p95_ms": 188.746,
+      "max_ms": 188.746,
+      "errors": 0
+    },
+    "caja_2_v1_detalle_otro": {
+      "expected_status": 404,
+      "warmup": {
+        "status": 404,
+        "elapsed_ms": 82.181,
+        "bytes": 231,
+        "valid": true,
+        "rows": null
+      },
+      "sample_count": 5,
+      "samples": [
+        {
+          "status": 404,
+          "elapsed_ms": 28.16,
+          "bytes": 231,
+          "valid": true,
+          "rows": null
+        },
+        {
+          "status": 404,
+          "elapsed_ms": 38.43,
+          "bytes": 231,
+          "valid": true,
+          "rows": null
+        },
+        {
+          "status": 404,
+          "elapsed_ms": 34.803,
+          "bytes": 231,
+          "valid": true,
+          "rows": null
+        },
+        {
+          "status": 404,
+          "elapsed_ms": 39.29,
+          "bytes": 231,
+          "valid": true,
+          "rows": null
+        },
+        {
+          "status": 404,
+          "elapsed_ms": 95.172,
+          "bytes": 231,
+          "valid": true,
+          "rows": null
+        }
+      ],
+      "p50_ms": 38.43,
+      "p95_ms": 95.172,
+      "max_ms": 95.172,
+      "errors": 0
+    },
+    "caja_2_v1_operacion_propietario": {
+      "expected_status": 200,
+      "warmup": {
+        "status": 200,
+        "elapsed_ms": 6.281,
+        "bytes": 423,
+        "valid": true,
+        "rows": 1
+      },
+      "sample_count": 5,
+      "samples": [
+        {
+          "status": 200,
+          "elapsed_ms": 7.391,
+          "bytes": 423,
+          "valid": true,
+          "rows": 1
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 12.474,
+          "bytes": 423,
+          "valid": true,
+          "rows": 1
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 16.436,
+          "bytes": 423,
+          "valid": true,
+          "rows": 1
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 11.663,
+          "bytes": 423,
+          "valid": true,
+          "rows": 1
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 8.652,
+          "bytes": 423,
+          "valid": true,
+          "rows": 1
+        }
+      ],
+      "p50_ms": 11.663,
+      "p95_ms": 16.436,
+      "max_ms": 16.436,
+      "errors": 0
+    },
+    "caja_2_v1_operacion_otro": {
+      "expected_status": 404,
+      "warmup": {
+        "status": 404,
+        "elapsed_ms": 7.287,
+        "bytes": 240,
+        "valid": true,
+        "rows": null
+      },
+      "sample_count": 5,
+      "samples": [
+        {
+          "status": 404,
+          "elapsed_ms": 8.659,
+          "bytes": 240,
+          "valid": true,
+          "rows": null
+        },
+        {
+          "status": 404,
+          "elapsed_ms": 8.888,
+          "bytes": 240,
+          "valid": true,
+          "rows": null
+        },
+        {
+          "status": 404,
+          "elapsed_ms": 7.21,
+          "bytes": 240,
+          "valid": true,
+          "rows": null
+        },
+        {
+          "status": 404,
+          "elapsed_ms": 4.967,
+          "bytes": 240,
+          "valid": true,
+          "rows": null
+        },
+        {
+          "status": 404,
+          "elapsed_ms": 5.942,
+          "bytes": 240,
+          "valid": true,
+          "rows": null
+        }
+      ],
+      "p50_ms": 7.21,
+      "p95_ms": 8.888,
+      "max_ms": 8.888,
+      "errors": 0
+    },
+    "caja_2_legacy_historial_propietario": {
+      "expected_status": 200,
+      "warmup": {
+        "status": 200,
+        "elapsed_ms": 77.922,
+        "bytes": 183,
+        "valid": true,
+        "rows": 1
+      },
+      "sample_count": 5,
+      "samples": [
+        {
+          "status": 200,
+          "elapsed_ms": 83.657,
+          "bytes": 183,
+          "valid": true,
+          "rows": 1
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 93.188,
+          "bytes": 183,
+          "valid": true,
+          "rows": 1
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 83.215,
+          "bytes": 183,
+          "valid": true,
+          "rows": 1
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 114.41,
+          "bytes": 183,
+          "valid": true,
+          "rows": 1
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 110.808,
+          "bytes": 183,
+          "valid": true,
+          "rows": 1
+        }
+      ],
+      "p50_ms": 93.188,
+      "p95_ms": 114.41,
+      "max_ms": 114.41,
+      "errors": 0
+    },
+    "caja_2_legacy_historial_otro": {
+      "expected_status": 200,
+      "warmup": {
+        "status": 200,
+        "elapsed_ms": 85.069,
+        "bytes": 48,
+        "valid": true,
+        "rows": 0
+      },
+      "sample_count": 5,
+      "samples": [
+        {
+          "status": 200,
+          "elapsed_ms": 78.902,
+          "bytes": 48,
+          "valid": true,
+          "rows": 0
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 59.711,
+          "bytes": 48,
+          "valid": true,
+          "rows": 0
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 93.445,
+          "bytes": 48,
+          "valid": true,
+          "rows": 0
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 86.245,
+          "bytes": 48,
+          "valid": true,
+          "rows": 0
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 100.132,
+          "bytes": 48,
+          "valid": true,
+          "rows": 0
+        }
+      ],
+      "p50_ms": 86.245,
+      "p95_ms": 100.132,
+      "max_ms": 100.132,
+      "errors": 0
+    },
+    "caja_2_legacy_detalle_propietario": {
+      "expected_status": 200,
+      "warmup": {
+        "status": 200,
+        "elapsed_ms": 158.551,
+        "bytes": 340,
+        "valid": true,
+        "rows": 1
+      },
+      "sample_count": 5,
+      "samples": [
+        {
+          "status": 200,
+          "elapsed_ms": 196.658,
+          "bytes": 340,
+          "valid": true,
+          "rows": 1
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 130.758,
+          "bytes": 340,
+          "valid": true,
+          "rows": 1
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 131.619,
+          "bytes": 340,
+          "valid": true,
+          "rows": 1
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 126.297,
+          "bytes": 340,
+          "valid": true,
+          "rows": 1
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 108.701,
+          "bytes": 340,
+          "valid": true,
+          "rows": 1
+        }
+      ],
+      "p50_ms": 130.758,
+      "p95_ms": 196.658,
+      "max_ms": 196.658,
+      "errors": 0
+    },
+    "caja_2_legacy_detalle_otro": {
+      "expected_status": 404,
+      "warmup": {
+        "status": 404,
+        "elapsed_ms": 80.163,
+        "bytes": 231,
+        "valid": true,
+        "rows": null
+      },
+      "sample_count": 5,
+      "samples": [
+        {
+          "status": 404,
+          "elapsed_ms": 39.191,
+          "bytes": 231,
+          "valid": true,
+          "rows": null
+        },
+        {
+          "status": 404,
+          "elapsed_ms": 88.058,
+          "bytes": 231,
+          "valid": true,
+          "rows": null
+        },
+        {
+          "status": 404,
+          "elapsed_ms": 89.054,
+          "bytes": 231,
+          "valid": true,
+          "rows": null
+        },
+        {
+          "status": 404,
+          "elapsed_ms": 45.799,
+          "bytes": 231,
+          "valid": true,
+          "rows": null
+        },
+        {
+          "status": 404,
+          "elapsed_ms": 34.731,
+          "bytes": 231,
+          "valid": true,
+          "rows": null
+        }
+      ],
+      "p50_ms": 45.799,
+      "p95_ms": 89.054,
+      "max_ms": 89.054,
+      "errors": 0
+    },
+    "caja_2_legacy_operacion_propietario": {
+      "expected_status": 200,
+      "warmup": {
+        "status": 200,
+        "elapsed_ms": 24.492,
+        "bytes": 423,
+        "valid": true,
+        "rows": 1
+      },
+      "sample_count": 5,
+      "samples": [
+        {
+          "status": 200,
+          "elapsed_ms": 6.683,
+          "bytes": 423,
+          "valid": true,
+          "rows": 1
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 6.251,
+          "bytes": 423,
+          "valid": true,
+          "rows": 1
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 12.544,
+          "bytes": 423,
+          "valid": true,
+          "rows": 1
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 9.542,
+          "bytes": 423,
+          "valid": true,
+          "rows": 1
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 9.203,
+          "bytes": 423,
+          "valid": true,
+          "rows": 1
+        }
+      ],
+      "p50_ms": 9.203,
+      "p95_ms": 12.544,
+      "max_ms": 12.544,
+      "errors": 0
+    },
+    "caja_2_legacy_operacion_otro": {
+      "expected_status": 404,
+      "warmup": {
+        "status": 404,
+        "elapsed_ms": 21.937,
+        "bytes": 240,
+        "valid": true,
+        "rows": null
+      },
+      "sample_count": 5,
+      "samples": [
+        {
+          "status": 404,
+          "elapsed_ms": 6.741,
+          "bytes": 240,
+          "valid": true,
+          "rows": null
+        },
+        {
+          "status": 404,
+          "elapsed_ms": 5.928,
+          "bytes": 240,
+          "valid": true,
+          "rows": null
+        },
+        {
+          "status": 404,
+          "elapsed_ms": 5.832,
+          "bytes": 240,
+          "valid": true,
+          "rows": null
+        },
+        {
+          "status": 404,
+          "elapsed_ms": 8.691,
+          "bytes": 240,
+          "valid": true,
+          "rows": null
+        },
+        {
+          "status": 404,
+          "elapsed_ms": 33.412,
+          "bytes": 240,
+          "valid": true,
+          "rows": null
+        }
+      ],
+      "p50_ms": 6.741,
+      "p95_ms": 33.412,
+      "max_ms": 33.412,
+      "errors": 0
+    },
+    "historial_primera_pagina_caja_2": {
+      "expected_status": 200,
+      "warmup": {
+        "status": 200,
+        "elapsed_ms": 56.241,
+        "bytes": 316,
+        "valid": true,
+        "rows": 2
+      },
+      "sample_count": 5,
+      "samples": [
+        {
+          "status": 200,
+          "elapsed_ms": 78.721,
+          "bytes": 316,
+          "valid": true,
+          "rows": 2
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 87.257,
+          "bytes": 316,
+          "valid": true,
+          "rows": 2
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 124.514,
+          "bytes": 316,
+          "valid": true,
+          "rows": 2
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 65.717,
+          "bytes": 316,
+          "valid": true,
+          "rows": 2
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 87.183,
+          "bytes": 316,
+          "valid": true,
+          "rows": 2
+        }
+      ],
+      "p50_ms": 87.183,
+      "p95_ms": 124.514,
+      "max_ms": 124.514,
+      "errors": 0
+    },
+    "historial_cursor_caja_2": {
+      "expected_status": 200,
+      "warmup": {
+        "status": 200,
+        "elapsed_ms": 118.0,
+        "bytes": 316,
+        "valid": true,
+        "rows": 2
+      },
+      "sample_count": 5,
+      "samples": [
+        {
+          "status": 200,
+          "elapsed_ms": 67.384,
+          "bytes": 316,
+          "valid": true,
+          "rows": 2
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 110.358,
+          "bytes": 316,
+          "valid": true,
+          "rows": 2
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 103.191,
+          "bytes": 316,
+          "valid": true,
+          "rows": 2
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 67.09,
+          "bytes": 316,
+          "valid": true,
+          "rows": 2
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 112.396,
+          "bytes": 316,
+          "valid": true,
+          "rows": 2
+        }
+      ],
+      "p50_ms": 103.191,
+      "p95_ms": 112.396,
+      "max_ms": 112.396,
+      "errors": 0
+    },
+    "cliente_nombre": {
+      "expected_status": 200,
+      "warmup": {
+        "status": 200,
+        "elapsed_ms": 140.558,
+        "bytes": 44,
+        "valid": true,
+        "rows": 1
+      },
+      "sample_count": 5,
+      "samples": [
+        {
+          "status": 200,
+          "elapsed_ms": 66.855,
+          "bytes": 44,
+          "valid": true,
+          "rows": 1
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 80.077,
+          "bytes": 44,
+          "valid": true,
+          "rows": 1
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 73.868,
+          "bytes": 44,
+          "valid": true,
+          "rows": 1
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 50.854,
+          "bytes": 44,
+          "valid": true,
+          "rows": 1
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 71.57,
+          "bytes": 44,
+          "valid": true,
+          "rows": 1
+        }
+      ],
+      "p50_ms": 71.57,
+      "p95_ms": 80.077,
+      "max_ms": 80.077,
+      "errors": 0
+    },
+    "cliente_referencia": {
+      "expected_status": 200,
+      "warmup": {
+        "status": 200,
+        "elapsed_ms": 64.577,
+        "bytes": 44,
+        "valid": true,
+        "rows": 1
+      },
+      "sample_count": 5,
+      "samples": [
+        {
+          "status": 200,
+          "elapsed_ms": 62.34,
+          "bytes": 44,
+          "valid": true,
+          "rows": 1
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 61.834,
+          "bytes": 44,
+          "valid": true,
+          "rows": 1
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 64.744,
+          "bytes": 44,
+          "valid": true,
+          "rows": 1
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 67.561,
+          "bytes": 44,
+          "valid": true,
+          "rows": 1
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 59.268,
+          "bytes": 44,
+          "valid": true,
+          "rows": 1
+        }
+      ],
+      "p50_ms": 62.34,
+      "p95_ms": 67.561,
+      "max_ms": 67.561,
+      "errors": 0
+    },
+    "producto_nombre": {
+      "expected_status": 200,
+      "warmup": {
+        "status": 200,
+        "elapsed_ms": 140.743,
+        "bytes": 120,
+        "valid": true,
+        "rows": 1
+      },
+      "sample_count": 5,
+      "samples": [
+        {
+          "status": 200,
+          "elapsed_ms": 51.702,
+          "bytes": 120,
+          "valid": true,
+          "rows": 1
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 51.794,
+          "bytes": 120,
+          "valid": true,
+          "rows": 1
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 61.136,
+          "bytes": 120,
+          "valid": true,
+          "rows": 1
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 47.797,
+          "bytes": 120,
+          "valid": true,
+          "rows": 1
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 52.796,
+          "bytes": 120,
+          "valid": true,
+          "rows": 1
+        }
+      ],
+      "p50_ms": 51.794,
+      "p95_ms": 61.136,
+      "max_ms": 61.136,
+      "errors": 0
+    },
+    "producto_codigo": {
+      "expected_status": 200,
+      "warmup": {
+        "status": 200,
+        "elapsed_ms": 51.557,
+        "bytes": 120,
+        "valid": true,
+        "rows": 1
+      },
+      "sample_count": 5,
+      "samples": [
+        {
+          "status": 200,
+          "elapsed_ms": 52.668,
+          "bytes": 120,
+          "valid": true,
+          "rows": 1
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 79.442,
+          "bytes": 120,
+          "valid": true,
+          "rows": 1
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 39.269,
+          "bytes": 120,
+          "valid": true,
+          "rows": 1
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 53.331,
+          "bytes": 120,
+          "valid": true,
+          "rows": 1
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 50.805,
+          "bytes": 120,
+          "valid": true,
+          "rows": 1
+        }
+      ],
+      "p50_ms": 52.668,
+      "p95_ms": 79.442,
+      "max_ms": 79.442,
+      "errors": 0
+    },
+    "producto_barcode": {
+      "expected_status": 200,
+      "warmup": {
+        "status": 200,
+        "elapsed_ms": 55.384,
+        "bytes": 120,
+        "valid": true,
+        "rows": 1
+      },
+      "sample_count": 5,
+      "samples": [
+        {
+          "status": 200,
+          "elapsed_ms": 49.148,
+          "bytes": 120,
+          "valid": true,
+          "rows": 1
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 47.391,
+          "bytes": 120,
+          "valid": true,
+          "rows": 1
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 53.292,
+          "bytes": 120,
+          "valid": true,
+          "rows": 1
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 54.447,
+          "bytes": 120,
+          "valid": true,
+          "rows": 1
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 51.733,
+          "bytes": 120,
+          "valid": true,
+          "rows": 1
+        }
+      ],
+      "p50_ms": 51.733,
+      "p95_ms": 54.447,
+      "max_ms": 54.447,
+      "errors": 0
+    },
+    "productos_sin_coincidencias": {
+      "expected_status": 200,
+      "warmup": {
+        "status": 200,
+        "elapsed_ms": 41.169,
+        "bytes": 2,
+        "valid": true,
+        "rows": 0
+      },
+      "sample_count": 5,
+      "samples": [
+        {
+          "status": 200,
+          "elapsed_ms": 41.57,
+          "bytes": 2,
+          "valid": true,
+          "rows": 0
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 47.093,
+          "bytes": 2,
+          "valid": true,
+          "rows": 0
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 47.16,
+          "bytes": 2,
+          "valid": true,
+          "rows": 0
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 45.282,
+          "bytes": 2,
+          "valid": true,
+          "rows": 0
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 63.403,
+          "bytes": 2,
+          "valid": true,
+          "rows": 0
+        }
+      ],
+      "p50_ms": 47.093,
+      "p95_ms": 63.403,
+      "max_ms": 63.403,
+      "errors": 0
+    },
+    "clientes_sin_coincidencias": {
+      "expected_status": 200,
+      "warmup": {
+        "status": 200,
+        "elapsed_ms": 61.513,
+        "bytes": 2,
+        "valid": true,
+        "rows": 0
+      },
+      "sample_count": 5,
+      "samples": [
+        {
+          "status": 200,
+          "elapsed_ms": 67.574,
+          "bytes": 2,
+          "valid": true,
+          "rows": 0
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 63.392,
+          "bytes": 2,
+          "valid": true,
+          "rows": 0
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 63.543,
+          "bytes": 2,
+          "valid": true,
+          "rows": 0
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 62.813,
+          "bytes": 2,
+          "valid": true,
+          "rows": 0
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 66.256,
+          "bytes": 2,
+          "valid": true,
+          "rows": 0
+        }
+      ],
+      "p50_ms": 63.543,
+      "p95_ms": 67.574,
+      "max_ms": 67.574,
+      "errors": 0
+    },
+    "customers_limite_3": {
+      "expected_status": 200,
+      "warmup": {
+        "status": 200,
+        "elapsed_ms": 76.672,
+        "bytes": 127,
+        "valid": true,
+        "rows": 3
+      },
+      "sample_count": 5,
+      "samples": [
+        {
+          "status": 200,
+          "elapsed_ms": 62.099,
+          "bytes": 127,
+          "valid": true,
+          "rows": 3
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 70.951,
+          "bytes": 127,
+          "valid": true,
+          "rows": 3
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 79.809,
+          "bytes": 127,
+          "valid": true,
+          "rows": 3
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 59.539,
+          "bytes": 127,
+          "valid": true,
+          "rows": 3
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 67.885,
+          "bytes": 127,
+          "valid": true,
+          "rows": 3
+        }
+      ],
+      "p50_ms": 67.885,
+      "p95_ms": 79.809,
+      "max_ms": 79.809,
+      "errors": 0
+    },
+    "products_limite_3": {
+      "expected_status": 200,
+      "warmup": {
+        "status": 200,
+        "elapsed_ms": 52.367,
+        "bytes": 355,
+        "valid": true,
+        "rows": 3
+      },
+      "sample_count": 5,
+      "samples": [
+        {
+          "status": 200,
+          "elapsed_ms": 52.704,
+          "bytes": 355,
+          "valid": true,
+          "rows": 3
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 51.332,
+          "bytes": 355,
+          "valid": true,
+          "rows": 3
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 49.845,
+          "bytes": 355,
+          "valid": true,
+          "rows": 3
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 57.662,
+          "bytes": 355,
+          "valid": true,
+          "rows": 3
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 59.633,
+          "bytes": 355,
+          "valid": true,
+          "rows": 3
+        }
+      ],
+      "p50_ms": 52.704,
+      "p95_ms": 59.633,
+      "max_ms": 59.633,
+      "errors": 0
+    },
+    "reporte_admin_v1": {
+      "expected_status": 200,
+      "warmup": {
+        "status": 200,
+        "elapsed_ms": 356.992,
+        "bytes": 442,
+        "valid": true,
+        "rows": 2
+      },
+      "sample_count": 5,
+      "samples": [
+        {
+          "status": 200,
+          "elapsed_ms": 167.46,
+          "bytes": 442,
+          "valid": true,
+          "rows": 2
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 158.821,
+          "bytes": 442,
+          "valid": true,
+          "rows": 2
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 156.571,
+          "bytes": 442,
+          "valid": true,
+          "rows": 2
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 179.802,
+          "bytes": 442,
+          "valid": true,
+          "rows": 2
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 164.379,
+          "bytes": 442,
+          "valid": true,
+          "rows": 2
+        }
+      ],
+      "p50_ms": 164.379,
+      "p95_ms": 179.802,
+      "max_ms": 179.802,
+      "errors": 0
+    },
+    "reporte_cajero_v1": {
+      "expected_status": 403,
+      "warmup": {
+        "status": 403,
+        "elapsed_ms": 7.602,
+        "bytes": 0,
+        "valid": true,
+        "rows": null
+      },
+      "sample_count": 5,
+      "samples": [
+        {
+          "status": 403,
+          "elapsed_ms": 12.718,
+          "bytes": 0,
+          "valid": true,
+          "rows": null
+        },
+        {
+          "status": 403,
+          "elapsed_ms": 4.869,
+          "bytes": 0,
+          "valid": true,
+          "rows": null
+        },
+        {
+          "status": 403,
+          "elapsed_ms": 3.841,
+          "bytes": 0,
+          "valid": true,
+          "rows": null
+        },
+        {
+          "status": 403,
+          "elapsed_ms": 12.935,
+          "bytes": 0,
+          "valid": true,
+          "rows": null
+        },
+        {
+          "status": 403,
+          "elapsed_ms": 12.334,
+          "bytes": 0,
+          "valid": true,
+          "rows": null
+        }
+      ],
+      "p50_ms": 12.334,
+      "p95_ms": 12.935,
+      "max_ms": 12.935,
+      "errors": 0
+    },
+    "reporte_sin_jwt_v1": {
+      "expected_status": 401,
+      "warmup": {
+        "status": 401,
+        "elapsed_ms": 3.691,
+        "bytes": 0,
+        "valid": true,
+        "rows": null
+      },
+      "sample_count": 5,
+      "samples": [
+        {
+          "status": 401,
+          "elapsed_ms": 15.553,
+          "bytes": 0,
+          "valid": true,
+          "rows": null
+        },
+        {
+          "status": 401,
+          "elapsed_ms": 3.249,
+          "bytes": 0,
+          "valid": true,
+          "rows": null
+        },
+        {
+          "status": 401,
+          "elapsed_ms": 2.906,
+          "bytes": 0,
+          "valid": true,
+          "rows": null
+        },
+        {
+          "status": 401,
+          "elapsed_ms": 3.432,
+          "bytes": 0,
+          "valid": true,
+          "rows": null
+        },
+        {
+          "status": 401,
+          "elapsed_ms": 3.384,
+          "bytes": 0,
+          "valid": true,
+          "rows": null
+        }
+      ],
+      "p50_ms": 3.384,
+      "p95_ms": 15.553,
+      "max_ms": 15.553,
+      "errors": 0
+    },
+    "reporte_admin_legacy": {
+      "expected_status": 200,
+      "warmup": {
+        "status": 200,
+        "elapsed_ms": 178.584,
+        "bytes": 442,
+        "valid": true,
+        "rows": 2
+      },
+      "sample_count": 5,
+      "samples": [
+        {
+          "status": 200,
+          "elapsed_ms": 158.729,
+          "bytes": 442,
+          "valid": true,
+          "rows": 2
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 149.46,
+          "bytes": 442,
+          "valid": true,
+          "rows": 2
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 158.27,
+          "bytes": 442,
+          "valid": true,
+          "rows": 2
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 137.944,
+          "bytes": 442,
+          "valid": true,
+          "rows": 2
+        },
+        {
+          "status": 200,
+          "elapsed_ms": 157.427,
+          "bytes": 442,
+          "valid": true,
+          "rows": 2
+        }
+      ],
+      "p50_ms": 157.427,
+      "p95_ms": 158.729,
+      "max_ms": 158.729,
+      "errors": 0
+    },
+    "reporte_cajero_legacy": {
+      "expected_status": 403,
+      "warmup": {
+        "status": 403,
+        "elapsed_ms": 5.365,
+        "bytes": 0,
+        "valid": true,
+        "rows": null
+      },
+      "sample_count": 5,
+      "samples": [
+        {
+          "status": 403,
+          "elapsed_ms": 3.723,
+          "bytes": 0,
+          "valid": true,
+          "rows": null
+        },
+        {
+          "status": 403,
+          "elapsed_ms": 3.764,
+          "bytes": 0,
+          "valid": true,
+          "rows": null
+        },
+        {
+          "status": 403,
+          "elapsed_ms": 4.688,
+          "bytes": 0,
+          "valid": true,
+          "rows": null
+        },
+        {
+          "status": 403,
+          "elapsed_ms": 3.621,
+          "bytes": 0,
+          "valid": true,
+          "rows": null
+        },
+        {
+          "status": 403,
+          "elapsed_ms": 3.617,
+          "bytes": 0,
+          "valid": true,
+          "rows": null
+        }
+      ],
+      "p50_ms": 3.723,
+      "p95_ms": 4.688,
+      "max_ms": 4.688,
+      "errors": 0
+    },
+    "reporte_sin_jwt_legacy": {
+      "expected_status": 401,
+      "warmup": {
+        "status": 401,
+        "elapsed_ms": 3.629,
+        "bytes": 0,
+        "valid": true,
+        "rows": null
+      },
+      "sample_count": 5,
+      "samples": [
+        {
+          "status": 401,
+          "elapsed_ms": 3.954,
+          "bytes": 0,
+          "valid": true,
+          "rows": null
+        },
+        {
+          "status": 401,
+          "elapsed_ms": 3.49,
+          "bytes": 0,
+          "valid": true,
+          "rows": null
+        },
+        {
+          "status": 401,
+          "elapsed_ms": 3.874,
+          "bytes": 0,
+          "valid": true,
+          "rows": null
+        },
+        {
+          "status": 401,
+          "elapsed_ms": 26.93,
+          "bytes": 0,
+          "valid": true,
+          "rows": null
+        },
+        {
+          "status": 401,
+          "elapsed_ms": 3.621,
+          "bytes": 0,
+          "valid": true,
+          "rows": null
+        }
+      ],
+      "p50_ms": 3.874,
+      "p95_ms": 26.93,
+      "max_ms": 26.93,
+      "errors": 0
+    }
+  },
+  "stable_p09_and_journal_unchanged": true,
+  "temporary_odoo_key_revoked": true
+}

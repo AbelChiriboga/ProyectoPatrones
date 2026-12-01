@@ -1,0 +1,33 @@
+# Piloto ORM de datos maestros sin puertos publicados.
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: defense06_pilot
+      POSTGRES_PASSWORD: ${DEFENSE06_PILOT_PASSWORD:?Se requiere contraseña propia del piloto}
+      POSTGRES_DB: postgres
+    volumes: [db-data:/var/lib/postgresql/data]
+    networks: [pilot]
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -h 127.0.0.1 -U defense06_pilot -d postgres"]
+      interval: 2s
+      timeout: 2s
+      retries: 20
+    cpus: 1.0
+    mem_limit: 1g
+  odoo:
+    image: odoo:20.0
+    environment:
+      HOST: db
+      USER: defense06_pilot
+      PASSWORD: ${DEFENSE06_PILOT_PASSWORD:?Se requiere contraseña propia del piloto}
+    volumes: [odoo-data:/var/lib/odoo]
+    networks: [pilot]
+    cpus: 1.0
+    mem_limit: 2g
+volumes:
+  db-data:
+  odoo-data:
+networks:
+  pilot:
+    internal: true

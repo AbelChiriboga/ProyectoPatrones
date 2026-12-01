@@ -1,0 +1,88 @@
+{
+  "odoo": "20.0-20261015",
+  "models": {
+    "res.partner": 200,
+    "product.product": 200
+  },
+  "transaction_models": {
+    "pos.order": 0,
+    "pos.order.line": 0,
+    "pos.payment": 0,
+    "pos.session": 0
+  },
+  "read_only": true,
+  "database_bytes": 51772439,
+  "cases": {
+    "customer_name": {
+      "matched": 1,
+      "warmup_ms": 0.914,
+      "samples_ms": [
+        0.615,
+        0.536,
+        0.478,
+        0.649,
+        0.596
+      ],
+      "max_ms": 0.649,
+      "errors": 0
+    },
+    "customer_reference": {
+      "matched": 1,
+      "warmup_ms": 0.393,
+      "samples_ms": [
+        0.36,
+        0.505,
+        0.425,
+        0.358,
+        0.349
+      ],
+      "max_ms": 0.505,
+      "errors": 0
+    },
+    "product_name": {
+      "matched": 1,
+      "warmup_ms": 2.045,
+      "samples_ms": [
+        0.898,
+        0.771,
+        0.767,
+        0.792,
+        0.826
+      ],
+      "max_ms": 0.898,
+      "errors": 0
+    },
+    "product_code": {
+      "matched": 1,
+      "warmup_ms": 0.694,
+      "samples_ms": [
+        0.685,
+        0.688,
+        0.683,
+        0.712,
+        0.747
+      ],
+      "max_ms": 0.747,
+      "errors": 0
+    },
+    "product_barcode": {
+      "matched": 1,
+      "warmup_ms": 0.876,
+      "samples_ms": [
+        0.661,
+        0.684,
+        0.619,
+        0.563,
+        0.646
+      ],
+      "max_ms": 0.684,
+      "errors": 0
+    }
+  },
+  "project": "patrones-defensa06-odoo",
+  "database": "pos_defense06_pilot",
+  "postgres_image": "postgres:16",
+  "exposed_ports": [],
+  "scope": "Queries by Odoo ORM in the isolated pilot, no HTTP or LAN, five samples after one warmup.",
+  "utc": "2026-11-23T23:17:41.587015+00:00"
+}

@@ -1,0 +1,39 @@
+{
+  "odoo": "20.0-20261015",
+  "models": {
+    "res.partner": 200,
+    "product.product": 200
+  },
+  "transaction_models": {
+    "pos.order": 0,
+    "pos.order.line": 0,
+    "pos.payment": 0,
+    "pos.session": 0
+  },
+  "checks": {
+    "customer_name": 1,
+    "customer_reference": 1,
+    "product_name": 1,
+    "product_code": 1,
+    "product_barcode": 1
+  },
+  "stages": [
+    {
+      "from": 1,
+      "to": 20,
+      "ms": 208.013
+    },
+    {
+      "from": 21,
+      "to": 200,
+      "ms": 1168.692
+    }
+  ],
+  "project": "patrones-defensa06-odoo",
+  "database": "pos_defense06_pilot",
+  "postgresql": "16.15 (Debian 16.15-1.pgdg13+2)",
+  "initialized_ms": null,
+  "utc": "2026-11-23T23:06:26.376746+00:00",
+  "scope": "Piloto ORM de maestros sintéticos. Sin HTTP ni transacciones POS.",
+  "exposed_ports": []
+}

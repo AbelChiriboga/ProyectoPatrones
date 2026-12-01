@@ -1,0 +1,1777 @@
+{
+  "utc": "2026-11-24T01:58:27.056609+00:00",
+  "scope": "POS estable, Odoo 20 / pos_db, HTTP loopback",
+  "odoo_cardinality_scoped": {
+    "product.product": 4,
+    "res.partner": 0,
+    "pos.order": 2,
+    "pos.order.line": 6,
+    "pos.payment": 2,
+    "product.product_con_barcode": 0,
+    "res.partner_con_referencia": 0
+  },
+  "boxes": 1,
+  "threshold_ms": 1000,
+  "method": "Cliente HTTP hasta leer el cuerpo completo. Un calentamiento independiente por caso. P50 mediana y P95 nearest-rank sobre cinco solicitudes secuenciales. Sin tráfico LAN.",
+  "cases": {
+    "products_nombre": {
+      "route": "/api/v1/products?search=<criterio>&limit=200",
+      "method": "GET",
+      "expected_http": 200,
+      "warmup": {
+        "status": 200,
+        "ms": 226.783,
+        "bytes": 107,
+        "rows": 1,
+        "ok": true
+      },
+      "samples": [
+        {
+          "status": 200,
+          "ms": 28.793,
+          "bytes": 107,
+          "rows": 1,
+          "ok": true
+        },
+        {
+          "status": 200,
+          "ms": 32.177,
+          "bytes": 107,
+          "rows": 1,
+          "ok": true
+        },
+        {
+          "status": 200,
+          "ms": 38.957,
+          "bytes": 107,
+          "rows": 1,
+          "ok": true
+        },
+        {
+          "status": 200,
+          "ms": 25.282,
+          "bytes": 107,
+          "rows": 1,
+          "ok": true
+        },
+        {
+          "status": 200,
+          "ms": 26.391,
+          "bytes": 107,
+          "rows": 1,
+          "ok": true
+        }
+      ],
+      "p50_ms": 28.793,
+      "p95_ms": 38.957,
+      "max_ms": 38.957,
+      "errors": 0
+    },
+    "products_referencia": {
+      "route": "/api/v1/products?search=<criterio>&limit=200",
+      "method": "GET",
+      "expected_http": 200,
+      "warmup": {
+        "status": 200,
+        "ms": 27.542,
+        "bytes": 107,
+        "rows": 1,
+        "ok": true
+      },
+      "samples": [
+        {
+          "status": 200,
+          "ms": 49.487,
+          "bytes": 107,
+          "rows": 1,
+          "ok": true
+        },
+        {
+          "status": 200,
+          "ms": 44.232,
+          "bytes": 107,
+          "rows": 1,
+          "ok": true
+        },
+        {
+          "status": 200,
+          "ms": 36.08,
+          "bytes": 107,
+          "rows": 1,
+          "ok": true
+        },
+        {
+          "status": 200,
+          "ms": 37.41,
+          "bytes": 107,
+          "rows": 1,
+          "ok": true
+        },
+        {
+          "status": 200,
+          "ms": 28.821,
+          "bytes": 107,
+          "rows": 1,
+          "ok": true
+        }
+      ],
+      "p50_ms": 37.41,
+      "p95_ms": 49.487,
+      "max_ms": 49.487,
+      "errors": 0
+    },
+    "products_sin_coincidencias": {
+      "route": "/api/v1/products?search=<criterio>&limit=200",
+      "method": "GET",
+      "expected_http": 200,
+      "warmup": {
+        "status": 200,
+        "ms": 21.975,
+        "bytes": 2,
+        "rows": 0,
+        "ok": true
+      },
+      "samples": [
+        {
+          "status": 200,
+          "ms": 20.116,
+          "bytes": 2,
+          "rows": 0,
+          "ok": true
+        },
+        {
+          "status": 200,
+          "ms": 40.503,
+          "bytes": 2,
+          "rows": 0,
+          "ok": true
+        },
+        {
+          "status": 200,
+          "ms": 47.91,
+          "bytes": 2,
+          "rows": 0,
+          "ok": true
+        },
+        {
+          "status": 200,
+          "ms": 21.733,
+          "bytes": 2,
+          "rows": 0,
+          "ok": true
+        },
+        {
+          "status": 200,
+          "ms": 20.63,
+          "bytes": 2,
+          "rows": 0,
+          "ok": true
+        }
+      ],
+      "p50_ms": 21.733,
+      "p95_ms": 47.91,
+      "max_ms": 47.91,
+      "errors": 0
+    },
+    "products_pagina_uno": {
+      "route": "/api/v1/products?limit=1",
+      "method": "GET",
+      "expected_http": 200,
+      "warmup": {
+        "status": 200,
+        "ms": 24.956,
+        "bytes": 107,
+        "rows": 1,
+        "ok": true
+      },
+      "samples": [
+        {
+          "status": 200,
+          "ms": 25.93,
+          "bytes": 107,
+          "rows": 1,
+          "ok": true
+        },
+        {
+          "status": 200,
+          "ms": 25.137,
+          "bytes": 107,
+          "rows": 1,
+          "ok": true
+        },
+        {
+          "status": 200,
+          "ms": 36.514,
+          "bytes": 107,
+          "rows": 1,
+          "ok": true
+        },
+        {
+          "status": 200,
+          "ms": 31.922,
+          "bytes": 107,
+          "rows": 1,
+          "ok": true
+        },
+        {
+          "status": 200,
+          "ms": 25.595,
+          "bytes": 107,
+          "rows": 1,
+          "ok": true
+        }
+      ],
+      "p50_ms": 25.93,
+      "p95_ms": 36.514,
+      "max_ms": 36.514,
+      "errors": 0
+    },
+    "products_limite_invalido": {
+      "route": "/api/v1/products?limit=201",
+      "method": "GET",
+      "expected_http": 400,
+      "warmup": {
+        "status": 400,
+        "ms": 21.261,
+        "bytes": 249,
+        "rows": null,
+        "ok": true
+      },
+      "samples": [
+        {
+          "status": 400,
+          "ms": 24.887,
+          "bytes": 249,
+          "rows": null,
+          "ok": true
+        },
+        {
+          "status": 400,
+          "ms": 22.307,
+          "bytes": 249,
+          "rows": null,
+          "ok": true
+        },
+        {
+          "status": 400,
+          "ms": 8.832,
+          "bytes": 249,
+          "rows": null,
+          "ok": true
+        },
+        {
+          "status": 400,
+          "ms": 13.021,
+          "bytes": 249,
+          "rows": null,
+          "ok": true
+        },
+        {
+          "status": 400,
+          "ms": 26.345,
+          "bytes": 249,
+          "rows": null,
+          "ok": true
+        }
+      ],
+      "p50_ms": 22.307,
+      "p95_ms": 26.345,
+      "max_ms": 26.345,
+      "errors": 0
+    },
+    "customers_sin_coincidencias": {
+      "route": "/api/v1/customers?search=<criterio>&limit=20",
+      "method": "GET",
+      "expected_http": 200,
+      "warmup": {
+        "status": 200,
+        "ms": 57.79,
+        "bytes": 2,
+        "rows": 0,
+        "ok": true
+      },
+      "samples": [
+        {
+          "status": 200,
+          "ms": 75.481,
+          "bytes": 2,
+          "rows": 0,
+          "ok": true
+        },
+        {
+          "status": 200,
+          "ms": 50.68,
+          "bytes": 2,
+          "rows": 0,
+          "ok": true
+        },
+        {
+          "status": 200,
+          "ms": 55.493,
+          "bytes": 2,
+          "rows": 0,
+          "ok": true
+        },
+        {
+          "status": 200,
+          "ms": 44.845,
+          "bytes": 2,
+          "rows": 0,
+          "ok": true
+        },
+        {
+          "status": 200,
+          "ms": 53.952,
+          "bytes": 2,
+          "rows": 0,
+          "ok": true
+        }
+      ],
+      "p50_ms": 53.952,
+      "p95_ms": 75.481,
+      "max_ms": 75.481,
+      "errors": 0
+    },
+    "customers_pagina_uno": {
+      "route": "/api/v1/customers?limit=1&search=<criterio>",
+      "method": "GET",
+      "expected_http": 200,
+      "warmup": {
+        "status": 200,
+        "ms": 51.848,
+        "bytes": 2,
+        "rows": 0,
+        "ok": true
+      },
+      "samples": [
+        {
+          "status": 200,
+          "ms": 39.789,
+          "bytes": 2,
+          "rows": 0,
+          "ok": true
+        },
+        {
+          "status": 200,
+          "ms": 39.503,
+          "bytes": 2,
+          "rows": 0,
+          "ok": true
+        },
+        {
+          "status": 200,
+          "ms": 37.927,
+          "bytes": 2,
+          "rows": 0,
+          "ok": true
+        },
+        {
+          "status": 200,
+          "ms": 44.737,
+          "bytes": 2,
+          "rows": 0,
+          "ok": true
+        },
+        {
+          "status": 200,
+          "ms": 53.357,
+          "bytes": 2,
+          "rows": 0,
+          "ok": true
+        }
+      ],
+      "p50_ms": 39.789,
+      "p95_ms": 53.357,
+      "max_ms": 53.357,
+      "errors": 0
+    },
+    "customers_limite_invalido": {
+      "route": "/api/v1/customers?limit=21",
+      "method": "GET",
+      "expected_http": 400,
+      "warmup": {
+        "status": 400,
+        "ms": 22.276,
+        "bytes": 261,
+        "rows": null,
+        "ok": true
+      },
+      "samples": [
+        {
+          "status": 400,
+          "ms": 1.945,
+          "bytes": 261,
+          "rows": null,
+          "ok": true
+        },
+        {
+          "status": 400,
+          "ms": 5.999,
+          "bytes": 261,
+          "rows": null,
+          "ok": true
+        },
+        {
+          "status": 400,
+          "ms": 12.835,
+          "bytes": 261,
+          "rows": null,
+          "ok": true
+        },
+        {
+          "status": 400,
+          "ms": 1.851,
+          "bytes": 261,
+          "rows": null,
+          "ok": true
+        },
+        {
+          "status": 400,
+          "ms": 23.062,
+          "bytes": 261,
+          "rows": null,
+          "ok": true
+        }
+      ],
+      "p50_ms": 5.999,
+      "p95_ms": 23.062,
+      "max_ms": 23.062,
+      "errors": 0
+    },
+    "reporte_sin_jwt_v1": {
+      "route": "/api/v1/reports/sales",
+      "method": "GET",
+      "expected_http": 401,
+      "warmup": {
+        "status": 401,
+        "ms": 20.691,
+        "bytes": 0,
+        "rows": null,
+        "ok": true
+      },
+      "samples": [
+        {
+          "status": 401,
+          "ms": 10.211,
+          "bytes": 0,
+          "rows": null,
+          "ok": true
+        },
+        {
+          "status": 401,
+          "ms": 13.492,
+          "bytes": 0,
+          "rows": null,
+          "ok": true
+        },
+        {
+          "status": 401,
+          "ms": 12.32,
+          "bytes": 0,
+          "rows": null,
+          "ok": true
+        },
+        {
+          "status": 401,
+          "ms": 10.458,
+          "bytes": 0,
+          "rows": null,
+          "ok": true
+        },
+        {
+          "status": 401,
+          "ms": 11.979,
+          "bytes": 0,
+          "rows": null,
+          "ok": true
+        }
+      ],
+      "p50_ms": 11.979,
+      "p95_ms": 13.492,
+      "max_ms": 13.492,
+      "errors": 0
+    },
+    "historial_sin_jwt_v1": {
+      "route": "/api/v1/sales/history",
+      "method": "GET",
+      "expected_http": 401,
+      "warmup": {
+        "status": 401,
+        "ms": 11.279,
+        "bytes": 0,
+        "rows": null,
+        "ok": true
+      },
+      "samples": [
+        {
+          "status": 401,
+          "ms": 12.846,
+          "bytes": 0,
+          "rows": null,
+          "ok": true
+        },
+        {
+          "status": 401,
+          "ms": 26.587,
+          "bytes": 0,
+          "rows": null,
+          "ok": true
+        },
+        {
+          "status": 401,
+          "ms": 22.509,
+          "bytes": 0,
+          "rows": null,
+          "ok": true
+        },
+        {
+          "status": 401,
+          "ms": 1.761,
+          "bytes": 0,
+          "rows": null,
+          "ok": true
+        },
+        {
+          "status": 401,
+          "ms": 1.614,
+          "bytes": 0,
+          "rows": null,
+          "ok": true
+        }
+      ],
+      "p50_ms": 12.846,
+      "p95_ms": 26.587,
+      "max_ms": 26.587,
+      "errors": 0
+    },
+    "cliente_sin_jwt_v1": {
+      "route": "/api/v1/customers",
+      "method": "GET",
+      "expected_http": 401,
+      "warmup": {
+        "status": 401,
+        "ms": 20.436,
+        "bytes": 0,
+        "rows": null,
+        "ok": true
+      },
+      "samples": [
+        {
+          "status": 401,
+          "ms": 23.201,
+          "bytes": 0,
+          "rows": null,
+          "ok": true
+        },
+        {
+          "status": 401,
+          "ms": 1.415,
+          "bytes": 0,
+          "rows": null,
+          "ok": true
+        },
+        {
+          "status": 401,
+          "ms": 1.369,
+          "bytes": 0,
+          "rows": null,
+          "ok": true
+        },
+        {
+          "status": 401,
+          "ms": 11.102,
+          "bytes": 0,
+          "rows": null,
+          "ok": true
+        },
+        {
+          "status": 401,
+          "ms": 22.273,
+          "bytes": 0,
+          "rows": null,
+          "ok": true
+        }
+      ],
+      "p50_ms": 11.102,
+      "p95_ms": 23.201,
+      "max_ms": 23.201,
+      "errors": 0
+    },
+    "reporte_cajero_v1": {
+      "route": "/api/v1/reports/sales",
+      "method": "GET",
+      "expected_http": 403,
+      "warmup": {
+        "status": 403,
+        "ms": 14.244,
+        "bytes": 0,
+        "rows": null,
+        "ok": true
+      },
+      "samples": [
+        {
+          "status": 403,
+          "ms": 18.869,
+          "bytes": 0,
+          "rows": null,
+          "ok": true
+        },
+        {
+          "status": 403,
+          "ms": 13.392,
+          "bytes": 0,
+          "rows": null,
+          "ok": true
+        },
+        {
+          "status": 403,
+          "ms": 20.452,
+          "bytes": 0,
+          "rows": null,
+          "ok": true
+        },
+        {
+          "status": 403,
+          "ms": 18.521,
+          "bytes": 0,
+          "rows": null,
+          "ok": true
+        },
+        {
+          "status": 403,
+          "ms": 12.431,
+          "bytes": 0,
+          "rows": null,
+          "ok": true
+        }
+      ],
+      "p50_ms": 18.521,
+      "p95_ms": 20.452,
+      "max_ms": 20.452,
+      "errors": 0
+    },
+    "reporte_admin_v1": {
+      "route": "/api/v1/reports/sales",
+      "method": "GET",
+      "expected_http": 200,
+      "warmup": {
+        "status": 200,
+        "ms": 125.932,
+        "bytes": 300,
+        "rows": 1,
+        "ok": true
+      },
+      "samples": [
+        {
+          "status": 200,
+          "ms": 88.262,
+          "bytes": 300,
+          "rows": 1,
+          "ok": true
+        },
+        {
+          "status": 200,
+          "ms": 98.975,
+          "bytes": 300,
+          "rows": 1,
+          "ok": true
+        },
+        {
+          "status": 200,
+          "ms": 75.787,
+          "bytes": 300,
+          "rows": 1,
+          "ok": true
+        },
+        {
+          "status": 200,
+          "ms": 82.088,
+          "bytes": 300,
+          "rows": 1,
+          "ok": true
+        },
+        {
+          "status": 200,
+          "ms": 97.8,
+          "bytes": 300,
+          "rows": 1,
+          "ok": true
+        }
+      ],
+      "p50_ms": 88.262,
+      "p95_ms": 98.975,
+      "max_ms": 98.975,
+      "errors": 0
+    },
+    "p09_historial_propietario_v1": {
+      "route": "/api/v1/sales/history?search=<P09>&limit=1",
+      "method": "GET",
+      "expected_http": 200,
+      "warmup": {
+        "status": 200,
+        "ms": 105.352,
+        "bytes": 177,
+        "rows": 1,
+        "ok": true
+      },
+      "samples": [
+        {
+          "status": 200,
+          "ms": 44.172,
+          "bytes": 177,
+          "rows": 1,
+          "ok": true
+        },
+        {
+          "status": 200,
+          "ms": 30.23,
+          "bytes": 177,
+          "rows": 1,
+          "ok": true
+        },
+        {
+          "status": 200,
+          "ms": 32.785,
+          "bytes": 177,
+          "rows": 1,
+          "ok": true
+        },
+        {
+          "status": 200,
+          "ms": 19.306,
+          "bytes": 177,
+          "rows": 1,
+          "ok": true
+        },
+        {
+          "status": 200,
+          "ms": 19.669,
+          "bytes": 177,
+          "rows": 1,
+          "ok": true
+        }
+      ],
+      "p50_ms": 30.23,
+      "p95_ms": 44.172,
+      "max_ms": 44.172,
+      "errors": 0
+    },
+    "p09_detalle_propietario_v1": {
+      "route": "/api/v1/sales/<P09>",
+      "method": "GET",
+      "expected_http": 200,
+      "warmup": {
+        "status": 200,
+        "ms": 95.161,
+        "bytes": 425,
+        "rows": 1,
+        "ok": true
+      },
+      "samples": [
+        {
+          "status": 200,
+          "ms": 67.881,
+          "bytes": 425,
+          "rows": 1,
+          "ok": true
+        },
+        {
+          "status": 200,
+          "ms": 75.526,
+          "bytes": 425,
+          "rows": 1,
+          "ok": true
+        },
+        {
+          "status": 200,
+          "ms": 96.783,
+          "bytes": 425,
+          "rows": 1,
+          "ok": true
+        },
+        {
+          "status": 200,
+          "ms": 90.487,
+          "bytes": 425,
+          "rows": 1,
+          "ok": true
+        },
+        {
+          "status": 200,
+          "ms": 135.084,
+          "bytes": 425,
+          "rows": 1,
+          "ok": true
+        }
+      ],
+      "p50_ms": 90.487,
+      "p95_ms": 135.084,
+      "max_ms": 135.084,
+      "errors": 0
+    },
+    "p09_operacion_propietario_v1": {
+      "route": "/api/v1/sales/operations/<P09>",
+      "method": "GET",
+      "expected_http": 200,
+      "warmup": {
+        "status": 200,
+        "ms": 33.612,
+        "bytes": 508,
+        "rows": 1,
+        "ok": true
+      },
+      "samples": [
+        {
+          "status": 200,
+          "ms": 5.804,
+          "bytes": 508,
+          "rows": 1,
+          "ok": true
+        },
+        {
+          "status": 200,
+          "ms": 16.323,
+          "bytes": 508,
+          "rows": 1,
+          "ok": true
+        },
+        {
+          "status": 200,
+          "ms": 5.82,
+          "bytes": 508,
+          "rows": 1,
+          "ok": true
+        },
+        {
+          "status": 200,
+          "ms": 5.404,
+          "bytes": 508,
+          "rows": 1,
+          "ok": true
+        },
+        {
+          "status": 200,
+          "ms": 5.193,
+          "bytes": 508,
+          "rows": 1,
+          "ok": true
+        }
+      ],
+      "p50_ms": 5.804,
+      "p95_ms": 16.323,
+      "max_ms": 16.323,
+      "errors": 0
+    },
+    "p09_historial_otro_cajero_v1": {
+      "route": "/api/v1/sales/history?search=<P09>&limit=1",
+      "method": "GET",
+      "expected_http": 200,
+      "warmup": {
+        "status": 200,
+        "ms": 17.516,
+        "bytes": 48,
+        "rows": 0,
+        "ok": true
+      },
+      "samples": [
+        {
+          "status": 200,
+          "ms": 5.987,
+          "bytes": 48,
+          "rows": 0,
+          "ok": true
+        },
+        {
+          "status": 200,
+          "ms": 18.446,
+          "bytes": 48,
+          "rows": 0,
+          "ok": true
+        },
+        {
+          "status": 200,
+          "ms": 17.743,
+          "bytes": 48,
+          "rows": 0,
+          "ok": true
+        },
+        {
+          "status": 200,
+          "ms": 5.85,
+          "bytes": 48,
+          "rows": 0,
+          "ok": true
+        },
+        {
+          "status": 200,
+          "ms": 6.854,
+          "bytes": 48,
+          "rows": 0,
+          "ok": true
+        }
+      ],
+      "p50_ms": 6.854,
+      "p95_ms": 18.446,
+      "max_ms": 18.446,
+      "errors": 0
+    },
+    "p09_detalle_otro_cajero_v1": {
+      "route": "/api/v1/sales/<P09>",
+      "method": "GET",
+      "expected_http": 404,
+      "warmup": {
+        "status": 404,
+        "ms": 7.667,
+        "bytes": 231,
+        "rows": null,
+        "ok": true
+      },
+      "samples": [
+        {
+          "status": 404,
+          "ms": 5.561,
+          "bytes": 231,
+          "rows": null,
+          "ok": true
+        },
+        {
+          "status": 404,
+          "ms": 5.948,
+          "bytes": 231,
+          "rows": null,
+          "ok": true
+        },
+        {
+          "status": 404,
+          "ms": 6.059,
+          "bytes": 231,
+          "rows": null,
+          "ok": true
+        },
+        {
+          "status": 404,
+          "ms": 5.812,
+          "bytes": 231,
+          "rows": null,
+          "ok": true
+        },
+        {
+          "status": 404,
+          "ms": 16.926,
+          "bytes": 231,
+          "rows": null,
+          "ok": true
+        }
+      ],
+      "p50_ms": 5.948,
+      "p95_ms": 16.926,
+      "max_ms": 16.926,
+      "errors": 0
+    },
+    "p09_operacion_otro_cajero_v1": {
+      "route": "/api/v1/sales/operations/<P09>",
+      "method": "GET",
+      "expected_http": 404,
+      "warmup": {
+        "status": 404,
+        "ms": 5.286,
+        "bytes": 240,
+        "rows": null,
+        "ok": true
+      },
+      "samples": [
+        {
+          "status": 404,
+          "ms": 5.304,
+          "bytes": 240,
+          "rows": null,
+          "ok": true
+        },
+        {
+          "status": 404,
+          "ms": 5.184,
+          "bytes": 240,
+          "rows": null,
+          "ok": true
+        },
+        {
+          "status": 404,
+          "ms": 21.112,
+          "bytes": 240,
+          "rows": null,
+          "ok": true
+        },
+        {
+          "status": 404,
+          "ms": 5.536,
+          "bytes": 240,
+          "rows": null,
+          "ok": true
+        },
+        {
+          "status": 404,
+          "ms": 15.191,
+          "bytes": 240,
+          "rows": null,
+          "ok": true
+        }
+      ],
+      "p50_ms": 5.536,
+      "p95_ms": 21.112,
+      "max_ms": 21.112,
+      "errors": 0
+    },
+    "reporte_sin_jwt_legacy": {
+      "route": "/api/reports/sales",
+      "method": "GET",
+      "expected_http": 401,
+      "warmup": {
+        "status": 401,
+        "ms": 14.336,
+        "bytes": 0,
+        "rows": null,
+        "ok": true
+      },
+      "samples": [
+        {
+          "status": 401,
+          "ms": 3.193,
+          "bytes": 0,
+          "rows": null,
+          "ok": true
+        },
+        {
+          "status": 401,
+          "ms": 3.024,
+          "bytes": 0,
+          "rows": null,
+          "ok": true
+        },
+        {
+          "status": 401,
+          "ms": 3.069,
+          "bytes": 0,
+          "rows": null,
+          "ok": true
+        },
+        {
+          "status": 401,
+          "ms": 14.846,
+          "bytes": 0,
+          "rows": null,
+          "ok": true
+        },
+        {
+          "status": 401,
+          "ms": 3.237,
+          "bytes": 0,
+          "rows": null,
+          "ok": true
+        }
+      ],
+      "p50_ms": 3.193,
+      "p95_ms": 14.846,
+      "max_ms": 14.846,
+      "errors": 0
+    },
+    "historial_sin_jwt_legacy": {
+      "route": "/api/sales/history",
+      "method": "GET",
+      "expected_http": 401,
+      "warmup": {
+        "status": 401,
+        "ms": 3.105,
+        "bytes": 0,
+        "rows": null,
+        "ok": true
+      },
+      "samples": [
+        {
+          "status": 401,
+          "ms": 17.863,
+          "bytes": 0,
+          "rows": null,
+          "ok": true
+        },
+        {
+          "status": 401,
+          "ms": 2.939,
+          "bytes": 0,
+          "rows": null,
+          "ok": true
+        },
+        {
+          "status": 401,
+          "ms": 11.678,
+          "bytes": 0,
+          "rows": null,
+          "ok": true
+        },
+        {
+          "status": 401,
+          "ms": 15.586,
+          "bytes": 0,
+          "rows": null,
+          "ok": true
+        },
+        {
+          "status": 401,
+          "ms": 3.261,
+          "bytes": 0,
+          "rows": null,
+          "ok": true
+        }
+      ],
+      "p50_ms": 11.678,
+      "p95_ms": 17.863,
+      "max_ms": 17.863,
+      "errors": 0
+    },
+    "cliente_sin_jwt_legacy": {
+      "route": "/api/customers",
+      "method": "GET",
+      "expected_http": 401,
+      "warmup": {
+        "status": 401,
+        "ms": 3.253,
+        "bytes": 0,
+        "rows": null,
+        "ok": true
+      },
+      "samples": [
+        {
+          "status": 401,
+          "ms": 3.083,
+          "bytes": 0,
+          "rows": null,
+          "ok": true
+        },
+        {
+          "status": 401,
+          "ms": 3.143,
+          "bytes": 0,
+          "rows": null,
+          "ok": true
+        },
+        {
+          "status": 401,
+          "ms": 3.625,
+          "bytes": 0,
+          "rows": null,
+          "ok": true
+        },
+        {
+          "status": 401,
+          "ms": 13.906,
+          "bytes": 0,
+          "rows": null,
+          "ok": true
+        },
+        {
+          "status": 401,
+          "ms": 4.047,
+          "bytes": 0,
+          "rows": null,
+          "ok": true
+        }
+      ],
+      "p50_ms": 3.625,
+      "p95_ms": 13.906,
+      "max_ms": 13.906,
+      "errors": 0
+    },
+    "reporte_cajero_legacy": {
+      "route": "/api/reports/sales",
+      "method": "GET",
+      "expected_http": 403,
+      "warmup": {
+        "status": 403,
+        "ms": 3.387,
+        "bytes": 0,
+        "rows": null,
+        "ok": true
+      },
+      "samples": [
+        {
+          "status": 403,
+          "ms": 4.263,
+          "bytes": 0,
+          "rows": null,
+          "ok": true
+        },
+        {
+          "status": 403,
+          "ms": 3.562,
+          "bytes": 0,
+          "rows": null,
+          "ok": true
+        },
+        {
+          "status": 403,
+          "ms": 19.768,
+          "bytes": 0,
+          "rows": null,
+          "ok": true
+        },
+        {
+          "status": 403,
+          "ms": 3.521,
+          "bytes": 0,
+          "rows": null,
+          "ok": true
+        },
+        {
+          "status": 403,
+          "ms": 3.128,
+          "bytes": 0,
+          "rows": null,
+          "ok": true
+        }
+      ],
+      "p50_ms": 3.562,
+      "p95_ms": 19.768,
+      "max_ms": 19.768,
+      "errors": 0
+    },
+    "reporte_admin_legacy": {
+      "route": "/api/reports/sales",
+      "method": "GET",
+      "expected_http": 200,
+      "warmup": {
+        "status": 200,
+        "ms": 143.457,
+        "bytes": 300,
+        "rows": 1,
+        "ok": true
+      },
+      "samples": [
+        {
+          "status": 200,
+          "ms": 127.688,
+          "bytes": 300,
+          "rows": 1,
+          "ok": true
+        },
+        {
+          "status": 200,
+          "ms": 133.432,
+          "bytes": 300,
+          "rows": 1,
+          "ok": true
+        },
+        {
+          "status": 200,
+          "ms": 116.413,
+          "bytes": 300,
+          "rows": 1,
+          "ok": true
+        },
+        {
+          "status": 200,
+          "ms": 133.949,
+          "bytes": 300,
+          "rows": 1,
+          "ok": true
+        },
+        {
+          "status": 200,
+          "ms": 140.868,
+          "bytes": 300,
+          "rows": 1,
+          "ok": true
+        }
+      ],
+      "p50_ms": 133.432,
+      "p95_ms": 140.868,
+      "max_ms": 140.868,
+      "errors": 0
+    },
+    "p09_historial_propietario_legacy": {
+      "route": "/api/sales/history?search=<P09>&limit=1",
+      "method": "GET",
+      "expected_http": 200,
+      "warmup": {
+        "status": 200,
+        "ms": 69.45,
+        "bytes": 177,
+        "rows": 1,
+        "ok": true
+      },
+      "samples": [
+        {
+          "status": 200,
+          "ms": 29.171,
+          "bytes": 177,
+          "rows": 1,
+          "ok": true
+        },
+        {
+          "status": 200,
+          "ms": 34.493,
+          "bytes": 177,
+          "rows": 1,
+          "ok": true
+        },
+        {
+          "status": 200,
+          "ms": 33.976,
+          "bytes": 177,
+          "rows": 1,
+          "ok": true
+        },
+        {
+          "status": 200,
+          "ms": 38.696,
+          "bytes": 177,
+          "rows": 1,
+          "ok": true
+        },
+        {
+          "status": 200,
+          "ms": 36.953,
+          "bytes": 177,
+          "rows": 1,
+          "ok": true
+        }
+      ],
+      "p50_ms": 34.493,
+      "p95_ms": 38.696,
+      "max_ms": 38.696,
+      "errors": 0
+    },
+    "p09_detalle_propietario_legacy": {
+      "route": "/api/sales/<P09>",
+      "method": "GET",
+      "expected_http": 200,
+      "warmup": {
+        "status": 200,
+        "ms": 113.463,
+        "bytes": 425,
+        "rows": 1,
+        "ok": true
+      },
+      "samples": [
+        {
+          "status": 200,
+          "ms": 85.594,
+          "bytes": 425,
+          "rows": 1,
+          "ok": true
+        },
+        {
+          "status": 200,
+          "ms": 105.645,
+          "bytes": 425,
+          "rows": 1,
+          "ok": true
+        },
+        {
+          "status": 200,
+          "ms": 105.771,
+          "bytes": 425,
+          "rows": 1,
+          "ok": true
+        },
+        {
+          "status": 200,
+          "ms": 117.661,
+          "bytes": 425,
+          "rows": 1,
+          "ok": true
+        },
+        {
+          "status": 200,
+          "ms": 94.059,
+          "bytes": 425,
+          "rows": 1,
+          "ok": true
+        }
+      ],
+      "p50_ms": 105.645,
+      "p95_ms": 117.661,
+      "max_ms": 117.661,
+      "errors": 0
+    },
+    "p09_operacion_propietario_legacy": {
+      "route": "/api/sales/operations/<P09>",
+      "method": "GET",
+      "expected_http": 200,
+      "warmup": {
+        "status": 200,
+        "ms": 18.605,
+        "bytes": 508,
+        "rows": 1,
+        "ok": true
+      },
+      "samples": [
+        {
+          "status": 200,
+          "ms": 14.106,
+          "bytes": 508,
+          "rows": 1,
+          "ok": true
+        },
+        {
+          "status": 200,
+          "ms": 5.03,
+          "bytes": 508,
+          "rows": 1,
+          "ok": true
+        },
+        {
+          "status": 200,
+          "ms": 5.859,
+          "bytes": 508,
+          "rows": 1,
+          "ok": true
+        },
+        {
+          "status": 200,
+          "ms": 29.822,
+          "bytes": 508,
+          "rows": 1,
+          "ok": true
+        },
+        {
+          "status": 200,
+          "ms": 5.185,
+          "bytes": 508,
+          "rows": 1,
+          "ok": true
+        }
+      ],
+      "p50_ms": 5.859,
+      "p95_ms": 29.822,
+      "max_ms": 29.822,
+      "errors": 0
+    },
+    "p09_historial_otro_cajero_legacy": {
+      "route": "/api/sales/history?search=<P09>&limit=1",
+      "method": "GET",
+      "expected_http": 200,
+      "warmup": {
+        "status": 200,
+        "ms": 5.117,
+        "bytes": 48,
+        "rows": 0,
+        "ok": true
+      },
+      "samples": [
+        {
+          "status": 200,
+          "ms": 5.051,
+          "bytes": 48,
+          "rows": 0,
+          "ok": true
+        },
+        {
+          "status": 200,
+          "ms": 18.285,
+          "bytes": 48,
+          "rows": 0,
+          "ok": true
+        },
+        {
+          "status": 200,
+          "ms": 4.917,
+          "bytes": 48,
+          "rows": 0,
+          "ok": true
+        },
+        {
+          "status": 200,
+          "ms": 5.339,
+          "bytes": 48,
+          "rows": 0,
+          "ok": true
+        },
+        {
+          "status": 200,
+          "ms": 5.535,
+          "bytes": 48,
+          "rows": 0,
+          "ok": true
+        }
+      ],
+      "p50_ms": 5.339,
+      "p95_ms": 18.285,
+      "max_ms": 18.285,
+      "errors": 0
+    },
+    "p09_detalle_otro_cajero_legacy": {
+      "route": "/api/sales/<P09>",
+      "method": "GET",
+      "expected_http": 404,
+      "warmup": {
+        "status": 404,
+        "ms": 5.783,
+        "bytes": 231,
+        "rows": null,
+        "ok": true
+      },
+      "samples": [
+        {
+          "status": 404,
+          "ms": 5.44,
+          "bytes": 231,
+          "rows": null,
+          "ok": true
+        },
+        {
+          "status": 404,
+          "ms": 5.087,
+          "bytes": 231,
+          "rows": null,
+          "ok": true
+        },
+        {
+          "status": 404,
+          "ms": 10.733,
+          "bytes": 231,
+          "rows": null,
+          "ok": true
+        },
+        {
+          "status": 404,
+          "ms": 18.614,
+          "bytes": 231,
+          "rows": null,
+          "ok": true
+        },
+        {
+          "status": 404,
+          "ms": 3.977,
+          "bytes": 231,
+          "rows": null,
+          "ok": true
+        }
+      ],
+      "p50_ms": 5.44,
+      "p95_ms": 18.614,
+      "max_ms": 18.614,
+      "errors": 0
+    },
+    "p09_operacion_otro_cajero_legacy": {
+      "route": "/api/sales/operations/<P09>",
+      "method": "GET",
+      "expected_http": 404,
+      "warmup": {
+        "status": 404,
+        "ms": 15.214,
+        "bytes": 240,
+        "rows": null,
+        "ok": true
+      },
+      "samples": [
+        {
+          "status": 404,
+          "ms": 10.149,
+          "bytes": 240,
+          "rows": null,
+          "ok": true
+        },
+        {
+          "status": 404,
+          "ms": 25.642,
+          "bytes": 240,
+          "rows": null,
+          "ok": true
+        },
+        {
+          "status": 404,
+          "ms": 19.934,
+          "bytes": 240,
+          "rows": null,
+          "ok": true
+        },
+        {
+          "status": 404,
+          "ms": 6.864,
+          "bytes": 240,
+          "rows": null,
+          "ok": true
+        },
+        {
+          "status": 404,
+          "ms": 1.823,
+          "bytes": 240,
+          "rows": null,
+          "ok": true
+        }
+      ],
+      "p50_ms": 10.149,
+      "p95_ms": 25.642,
+      "max_ms": 25.642,
+      "errors": 0
+    },
+    "historial_cursor": {
+      "route": "/api/v1/sales/history?beforeId=<P09>&limit=1",
+      "method": "GET",
+      "expected_http": 200,
+      "warmup": {
+        "status": 200,
+        "ms": 20.449,
+        "bytes": 48,
+        "rows": 0,
+        "ok": true
+      },
+      "samples": [
+        {
+          "status": 200,
+          "ms": 27.157,
+          "bytes": 48,
+          "rows": 0,
+          "ok": true
+        },
+        {
+          "status": 200,
+          "ms": 16.957,
+          "bytes": 48,
+          "rows": 0,
+          "ok": true
+        },
+        {
+          "status": 200,
+          "ms": 9.206,
+          "bytes": 48,
+          "rows": 0,
+          "ok": true
+        },
+        {
+          "status": 200,
+          "ms": 23.597,
+          "bytes": 48,
+          "rows": 0,
+          "ok": true
+        },
+        {
+          "status": 200,
+          "ms": 14.524,
+          "bytes": 48,
+          "rows": 0,
+          "ok": true
+        }
+      ],
+      "p50_ms": 16.957,
+      "p95_ms": 27.157,
+      "max_ms": 27.157,
+      "errors": 0
+    },
+    "historial_limite_invalido": {
+      "route": "/api/v1/sales/history?limit=101",
+      "method": "GET",
+      "expected_http": 400,
+      "warmup": {
+        "status": 400,
+        "ms": 28.554,
+        "bytes": 262,
+        "rows": null,
+        "ok": true
+      },
+      "samples": [
+        {
+          "status": 400,
+          "ms": 24.074,
+          "bytes": 262,
+          "rows": null,
+          "ok": true
+        },
+        {
+          "status": 400,
+          "ms": 24.677,
+          "bytes": 262,
+          "rows": null,
+          "ok": true
+        },
+        {
+          "status": 400,
+          "ms": 23.047,
+          "bytes": 262,
+          "rows": null,
+          "ok": true
+        },
+        {
+          "status": 400,
+          "ms": 21.781,
+          "bytes": 262,
+          "rows": null,
+          "ok": true
+        },
+        {
+          "status": 400,
+          "ms": 20.597,
+          "bytes": 262,
+          "rows": null,
+          "ok": true
+        }
+      ],
+      "p50_ms": 23.047,
+      "p95_ms": 24.677,
+      "max_ms": 24.677,
+      "errors": 0
+    },
+    "cotizacion": {
+      "route": "/api/v1/sales/quote",
+      "method": "POST",
+      "expected_http": 200,
+      "warmup": {
+        "status": 200,
+        "ms": 354.499,
+        "bytes": 292,
+        "rows": 2,
+        "ok": true
+      },
+      "samples": [
+        {
+          "status": 200,
+          "ms": 233.384,
+          "bytes": 292,
+          "rows": 2,
+          "ok": true
+        },
+        {
+          "status": 200,
+          "ms": 248.652,
+          "bytes": 292,
+          "rows": 2,
+          "ok": true
+        },
+        {
+          "status": 200,
+          "ms": 309.196,
+          "bytes": 292,
+          "rows": 2,
+          "ok": true
+        },
+        {
+          "status": 200,
+          "ms": 220.068,
+          "bytes": 292,
+          "rows": 2,
+          "ok": true
+        },
+        {
+          "status": 200,
+          "ms": 278.415,
+          "bytes": 292,
+          "rows": 2,
+          "ok": true
+        }
+      ],
+      "p50_ms": 248.652,
+      "p95_ms": 309.196,
+      "max_ms": 309.196,
+      "errors": 0
+    }
+  },
+  "blocked": {
+    "customers_nombre": "Sin registros elegibles.",
+    "customers_referencia": "Sin referencias elegibles.",
+    "producto_barcode": "Sin productos POS elegibles con código de barras."
+  },
+  "authenticated_roles": {
+    "Cashier": 2,
+    "Admin": 1
+  },
+  "journal_unchanged": true
+}
