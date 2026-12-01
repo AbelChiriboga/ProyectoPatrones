@@ -116,6 +116,18 @@ Este documento consolida las decisiones arquitectónicas y de diseño reales del
    - `AdminReportPage.test.jsx`.
    - [ApiContractTests.cs](file:///d:/PATRONES DE SOTFWARE/ProyectoPatrones/backend/tests/Pos.UnitTests/Contract/ApiContractTests.cs) (`Reports_AsCashier_Returns403Forbidden`, `Reports_AsAdmin_Returns200WithConsolidatedReportStructure`).
 
+**Ampliación (2026-12-01): operadores desde usuarios de Odoo (Chain of Responsibility + Adapter).**
+- *Problema:* los operadores solo existían en la lista fija `Auth:Operators`; crear un cajero exigía editar configuración y reiniciar la API.
+- *Solución:* `LoginUseCase` encadena dos fuentes: primero `IOperatorAuthenticator` (operadores configurados, sin cambios) y luego el nuevo puerto `IOperatorDirectory`, implementado por el adaptador `OdooOperatorDirectory`. Este resuelve el usuario por login exacto (o nombre exacto no ambiguo), valida la contraseña con `/web/session/authenticate` y obtiene el rol con `res.users.has_group`: `point_of_sale.group_pos_manager` o `base.group_system` → `Admin`; `point_of_sale.group_pos_user` → `Cashier`; sin grupo POS → rechazo.
+- *Consecuencias:* los usuarios se gestionan y persisten en Odoo (`pos_db`); el JWT usa el login de Odoo, compatible con el filtro de historial por `user_id.login`. El login depende de Odoo solo para usuarios no configurados (Odoo caído → `503`). El backend no guarda contraseñas y no reutiliza sesiones (cliente HTTP sin cookies).
+- *Pruebas:* `OdooOperatorDirectoryTests.cs`, `LoginChainTests.cs`, `ApiContractTests.Auth_OdooUserLogin_ReturnsTokenWithOdooLoginAndCashierRole`.
+
+**Ampliación (2026-12-01): bloqueo tras 3 intentos fallidos (Decorator + Adapter).**
+- *Problema:* evitar adivinar contraseñas en el POS sin acoplar la regla a una fuente de usuarios concreta.
+- *Solución:* `LockoutOperatorAuthenticator` decora el puerto `IOperatorCredentialVerifier` (cuya implementación base es la cadena `ChainedOperatorAuthenticator`: configurados → Odoo). Cuenta fallos por usuario normalizado en `ILoginAttemptStore` (adaptador `FileLoginAttemptStore`, JSON local ignorado por Git, escritura atómica) y al llegar a `Auth:Lockout:MaxFailedAttempts` bloquea y llama a `IUserLockGateway` (adaptador `OdooUserLockGateway`, que archiva el usuario con `Odoo:AdminApiKey`). `UnlockOperatorUseCase` + `POST /api/v1/auth/unlock/{username}` (solo `Admin`) restaura y reinicia el contador. API: `401` con `remainingAttempts`, `423 Locked` con `code = auth.locked`.
+- *Consecuencias:* el bloqueo aplica igual a operadores configurados y de Odoo, y también a usuarios inexistentes (no revela cuáles existen). Los fallos de comunicación con Odoo no cuentan como intento. Si Odoo falla al archivar, el bloqueo del POS se mantiene. No se archivan administradores de Odoo, `admin` ni `pos_integration`, para evitar dejar sin acceso a Odoo o romper la integración. Sin `Odoo:AdminApiKey` el bloqueo es solo del POS. *Compromiso:* un tercero que conozca un usuario puede bloquearlo a propósito; el desbloqueo queda en manos de un `Admin`.
+- *Pruebas (bloqueo):* `LoginLockoutTests.cs`, `FileLoginAttemptStoreTests`, `OdooUserLockGatewayTests` (`LockoutAdaptersTests.cs`), `ApiContractTests.Auth_ThreeFailedAttempts_Lock_ThenAdminUnlockRestoresAccess`, `LoginPage.test.jsx`, `httpPosApi.test.js`.
+
 ---
 
 ## Decisión 6: Paginación Keyset e índices cubrientes para escalabilidad masiva (1M registros $\le 3$s)
@@ -199,3 +211,11 @@ Este documento consolida las decisiones arquitectónicas y de diseño reales del
    - Componentes UI: [CatalogPanel.jsx](file:///d:/PATRONES DE SOTFWARE/ProyectoPatrones/frontend/src/ui/CatalogPanel.jsx), [PosPage.jsx](file:///d:/PATRONES DE SOTFWARE/ProyectoPatrones/frontend/src/ui/PosPage.jsx), [SalesPanel.jsx](file:///d:/PATRONES DE SOTFWARE/ProyectoPatrones/frontend/src/ui/SalesPanel.jsx)
 6. **Prueba o demostración que lo verifica**  
    - [odooPosWorkflow.test.jsx](file:///d:/PATRONES DE SOTFWARE/ProyectoPatrones/frontend/src/ui/odooPosWorkflow.test.jsx) (10 pruebas completas aprobadas en Vitest).
+---
+
+## Decisión 10: RN-09 "Regla cumplida" con desbloqueo en Odoo (Specification + Adapter + addon propio)
+
+- *Problema:* bloquear ventas con número par de productos distintos agregados al detalle y total final > 200 USD, mostrar "Regla cumplida" con estado bloqueado y permitir que un administrador desbloquee esa misma compra desde Odoo.
+- *Solución:* la regla vive en el dominio como Specification (`ISaleRule` / `EvenItemsOverAmountRule`, umbral y modo de conteo configurables en `Sales:Rules:EvenItemsOverAmount`). Preview y cotización solo avisan (`RuleMessage`). `SaleWorkflow.RegisterAsync` evalúa con el total final de la cotización y consulta el puerto `ISaleApprovalGateway` (adaptador `OdooSaleApprovalGateway` sobre el modelo `pos.sale.block` del addon `pos_sale_approval`): sin bloqueo lo crea y responde 422; bloqueado → 422; desbloqueado → registra la misma `operationId` y marca la aprobación como usada; usada → 409. Odoo Community no trae aprobaciones, por eso un addon mínimo con menú "Ventas bloqueadas" y botón "Desbloquear" (solo administradores del POS/Ajustes).
+- *Consecuencias:* fail closed (si Odoo no guarda el bloqueo, la venta no se registra); el usuario técnico `pos_integration` crea y consulta bloqueos pero no puede aprobarlos (el registro nace siempre "blocked" y `action_approve` verifica el grupo). El frontend conserva la operación bloqueada (`pendingSale` con `blocked: true`) y ofrece "Reintentar cobro" o "Descartar venta bloqueada"; cambiar el carrito exige descartar (nueva operación, nueva evaluación). *Compromiso:* requiere instalar el addon y montar `infra/odoo/addons` (`infra/docker-compose.addons.yml`).
+- *Pruebas:* `EvenItemsOverAmountRuleTests.cs`, `SaleRuleWorkflowTests.cs`, `OdooSaleApprovalGatewayTests.cs`, `SaleRuleContractTests.cs`, `saleRule.test.jsx`.

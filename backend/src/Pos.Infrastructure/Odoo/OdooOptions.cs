@@ -20,6 +20,12 @@ public sealed class OdooOptions
         "(los user-secrets solo se cargan con ASPNETCORE_ENVIRONMENT=Development); en otro entorno defina la variable Odoo__ApiKey.")]
     public string ApiKey { get; set; } = string.Empty;
 
+    /// <summary>
+    /// API key opcional de un administrador de Odoo, solo para archivar/restaurar usuarios bloqueados
+    /// por intentos fallidos. Vive en user-secrets o variable Odoo__AdminApiKey; sin ella el bloqueo es solo del POS.
+    /// </summary>
+    public string? AdminApiKey { get; set; }
+
     /// <summary>Punto de venta (pos.config) que atiende este backend; null para aceptar cualquiera.</summary>
     public int? PosConfigId { get; set; }
 

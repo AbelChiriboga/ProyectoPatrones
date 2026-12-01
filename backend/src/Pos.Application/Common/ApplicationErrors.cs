@@ -31,7 +31,9 @@ public sealed class NotFoundException(string code, string message) : Exception(m
 }
 
 /// <summary>Credenciales incorrectas o ausentes (se traduce a HTTP 401).</summary>
-public sealed class AuthenticationFailedException(string code, string message) : Exception(message)
+public sealed class AuthenticationFailedException(string code, string message, int? remainingAttempts = null) : Exception(message)
 {
     public string Code { get; } = code;
+    /// <summary>Intentos restantes antes del bloqueo; null si no aplica.</summary>
+    public int? RemainingAttempts { get; } = remainingAttempts;
 }

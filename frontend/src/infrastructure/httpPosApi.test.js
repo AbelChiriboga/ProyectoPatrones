@@ -38,6 +38,16 @@ describe('httpPosApi', () => {
     await expect(api.previewSale({ lines: [] })).rejects.toMatchObject({ status: 422, code: 'discount.not_authorized', message: 'No autorizado' });
   });
 
+  it('a failed login exposes remaining attempts and a locked account (423)', async () => {
+    const wrong = vi.fn().mockResolvedValue(jsonResponse(401, { code: 'auth.invalid_credentials', detail: 'Le quedan 2 intentos', remainingAttempts: 2 }));
+    await expect(setup(wrong).api.login({ username: 'jose', password: 'x' }))
+      .rejects.toMatchObject({ status: 401, remainingAttempts: 2, locked: false });
+
+    const locked = vi.fn().mockResolvedValue(jsonResponse(423, { code: 'auth.locked', detail: 'Cuenta bloqueada', locked: true }));
+    await expect(setup(locked).api.login({ username: 'jose', password: 'x' }))
+      .rejects.toMatchObject({ status: 423, code: 'auth.locked', locked: true, remainingAttempts: null });
+  });
+
   it('notifies when the session is no longer valid', async () => {
     const fetchFn = vi.fn().mockResolvedValue(jsonResponse(401, {}));
     const { api, onUnauthorized } = setup(fetchFn);

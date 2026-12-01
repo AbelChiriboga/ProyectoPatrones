@@ -40,7 +40,7 @@ Sistema POS web de grado empresarial con **Clean Architecture** en **React + ASP
 
 1. **Iniciar Odoo y PostgreSQL en Docker:**
    ```powershell
-   docker compose -p patrones-semana3 --env-file infra/.env -f infra/docker-compose.yml -f infra/compose.env.local up -d
+   docker compose -p patrones-semana3 --env-file infra/.env -f infra/docker-compose.yml -f infra/compose.env.local -f infra/docker-compose.addons.yml up -d
    ```
 
 2. **Iniciar Backend API (.NET 10):**
@@ -82,7 +82,8 @@ Todos los endpoints implementan **versionamiento dual** (`/api/v1/...` formal y 
 
 | Método | Ruta | Rol Requerido | Propósito / Contrato | Códigos de Estado |
 |---|---|---|---|---|
-| `POST` | `/api/v1/auth/login` | Público | Autenticación de operador y emisión de Bearer JWT con claims | `200`, `400`, `401` |
+| `POST` | `/api/v1/auth/login` | Público | Autenticación de operador y emisión de Bearer JWT con claims; bloqueo tras 3 fallos | `200`, `400`, `401`, `423`, `503` |
+| `POST` | `/api/v1/auth/unlock/{username}` | **`Admin`** | Desbloquea al operador y restaura su usuario de Odoo si fue archivado | `200`, `401`, `403`, `502` |
 | `GET` | `/api/v1/pos/sessions/active` | `Cashier`, `Admin` | Consulta de la sesión activa de Odoo POS | `200`, `401`, `502` |
 | `GET` | `/api/v1/products?search=&limit=` | `Cashier`, `Admin` | Catálogo de productos vendibles (`sale_ok`, `available_in_pos`) | `200`, `401` |
 | `GET` | `/api/v1/discounts` | `Cashier`, `Admin` | Lista de políticas de descuento activas (`none`, `promo-10`, `bulk-15`) | `200`, `401` |
@@ -95,20 +96,45 @@ Todos los endpoints implementan **versionamiento dual** (`/api/v1/...` formal y 
 | `GET` | `/api/v1/reports/sales?from=&to=` | **`Admin`** | Reporte consolidado financiero (ventas totales, métodos, cajeros) | `200`, `401`, `403` |
 | `GET` | `/openapi/v1.json` / `/swagger` | Público | Documentación OpenAPI 3.0 interactiva con soporte Bearer JWT | `200` |
 
+### Regla RN-09: "Regla cumplida" y desbloqueo en Odoo
+
+Si una venta tiene un **número par de productos agregados al detalle** (`DistinctProducts`, sin importar la suma total de unidades) y su **total final es mayor a 200 USD**, se bloquea con el mensaje exacto **"Regla cumplida"**. Umbral, forma de contar (`DistinctProducts` o `Units`) y activación están en `Sales:Rules:EvenItemsOverAmount` (`appsettings.json`).
+- En el carrito (preview) y en la cotización solo se avisa (`ruleMessage = "Regla cumplida"`).
+- Al cobrar (`POST /api/v1/sales`) la API crea el registro en Odoo (**Punto de Venta → Ventas bloqueadas**, addon `infra/odoo/addons/pos_sale_approval`) y responde `422` (`code = sale.rule_matched`, `approvalStatus = blocked`, `operationId`). La venta **no** se registra; si Odoo no puede guardar el bloqueo, tampoco (fail closed).
+- **Desbloquear:** un administrador del POS (o de Ajustes) entra a Odoo → Punto de Venta → Ventas bloqueadas → abre la venta → **Desbloquear**.
+- En el POS, la venta queda retenida con su mismo `operationId`: el cajero pulsa **Reintentar cobro** y se registra; la aprobación pasa a "Usada". Para cambiar el carrito hay que **Descartar venta bloqueada** (una venta nueva se evalúa de nuevo).
+
+Instalación del addon (solo una vez, sin borrar volúmenes): arrancar con `-f infra/docker-compose.addons.yml` y ejecutar
+`docker exec patrones-semana3-odoo-1 odoo -c /etc/odoo/odoo.conf --addons-path=/usr/lib/python3/dist-packages/odoo/addons,/mnt/extra-addons -d pos_db -i pos_sale_approval --stop-after-init --no-http`, luego `docker restart patrones-semana3-odoo-1`.
+
+### Usuarios del POS (autenticación)
+
+El login revisa primero los operadores configurados (`Auth:Operators` en `infra/backend.env.local` o user-secrets) y, si no coinciden, los **usuarios de Odoo** (`res.users` de `pos_db`). Así, los usuarios creados en Odoo quedan guardados en la base y pueden entrar al POS sin editar archivos ni reiniciar la API.
+
+Para crear un usuario nuevo (con un administrador de Odoo):
+1. Entrar a `http://127.0.0.1:8069` → **Ajustes → Usuarios y compañías → Usuarios → Nuevo**.
+2. Escribir nombre y login (correo o nombre de usuario) y, en **Punto de Venta**, elegir **Usuario** (rol `Cashier`) o **Administrador** (rol `Admin`). Guardar.
+3. Asignar la contraseña con **Acción → Cambiar contraseña**.
+4. En el POS iniciar sesión con el login de Odoo (o con el nombre del usuario, si es único) y esa contraseña.
+
+**Bloqueo tras 3 intentos fallidos** (`Auth:Lockout:MaxFailedAttempts`, por defecto 3): cada fallo responde `401` con `remainingAttempts`; al tercero la cuenta queda bloqueada (`423 Locked`, código `auth.locked`) aunque luego se escriba la contraseña correcta. El contador se guarda en `.pos-login-attempts/attempts.json` junto al binario de la API (ignorado por Git) y sobrevive reinicios; un login correcto lo reinicia. Si está configurada `Odoo:AdminApiKey` (API key de un administrador de Odoo, en user-secrets), el usuario bloqueado también se **archiva** en Odoo. Nunca se archivan administradores de Odoo, `admin` ni `pos_integration`. Un `Admin` del POS desbloquea con `POST /api/v1/auth/unlock/{usuario}`, que reinicia el contador y restaura en Odoo al usuario archivado.
+
+Un usuario de Odoo sin permiso de Punto de Venta no puede entrar (`401`); con el grupo **Ajustes / Administración** entra como `Admin`. Si Odoo no responde y el usuario no es un operador configurado, el login devuelve `503`. La contraseña se valida en Odoo (`/web/session/authenticate`) y nunca se guarda en el backend.
+
 ---
 
 ## 5. Resumen de Calidad y Pruebas Automatizadas
 
-La solución cuenta con **306 pruebas automatizadas aprobadas al 100%**, ejecutadas sin requerir dependencias externas ni servicios gráficos:
+La solución cuenta con **391 pruebas automatizadas aprobadas al 100%**, ejecutadas sin requerir dependencias externas ni servicios gráficos:
 
 ```powershell
-# 1. Pruebas Unitarias y de Componentes Frontend (156 pruebas en 14 archivos)
+# 1. Pruebas Unitarias y de Componentes Frontend (168 pruebas en 16 archivos)
 npm --prefix frontend test
 
 # 2. Compilación de Producción Frontend (0 errores)
 npm --prefix frontend run build
 
-# 3. Pruebas Unitarias y de Contrato Backend .NET 10 (139 pruebas)
+# 3. Pruebas Unitarias y de Contrato Backend .NET 10 (212 pruebas)
 $artifacts = Join-Path ([System.IO.Path]::GetTempPath()) ('pos-test-' + [guid]::NewGuid().ToString('N'))
 dotnet test backend/tests/Pos.UnitTests --artifacts-path $artifacts
 
@@ -121,12 +147,12 @@ py -B scripts/test_lan_scripts.py
 
 | Suite de Pruebas | Entorno / Motor | Pruebas | Estado |
 |---|---|---|---|
-| [Pos.UnitTests](file:///d:/PATRONES DE SOTFWARE/ProyectoPatrones/backend/tests/Pos.UnitTests) (Dominio, Aplicación, Infraestructura) | .NET 10 SDK / xUnit | 111 | **100% Aprobadas** |
-| [ApiContractTests](file:///d:/PATRONES DE SOTFWARE/ProyectoPatrones/backend/tests/Pos.UnitTests/Contract/ApiContractTests.cs) (Contratos HTTP, Versionamiento, E2E) | WebApplicationFactory / xUnit | 28 | **100% Aprobadas** |
-| [frontend/src](file:///d:/PATRONES DE SOTFWARE/ProyectoPatrones/frontend/src) (Dominio, Aplicación, MVP UI, Flujo Odoo POS) | Vitest / Testing Library | 156 | **100% Aprobadas** |
+| [Pos.UnitTests](file:///d:/PATRONES DE SOTFWARE/ProyectoPatrones/backend/tests/Pos.UnitTests) (Dominio, Aplicación, Infraestructura) | .NET 10 SDK / xUnit | 178 | **100% Aprobadas** |
+| [ApiContractTests](file:///d:/PATRONES DE SOTFWARE/ProyectoPatrones/backend/tests/Pos.UnitTests/Contract/ApiContractTests.cs) (Contratos HTTP, Versionamiento, E2E) | WebApplicationFactory / xUnit | 34 | **100% Aprobadas** |
+| [frontend/src](file:///d:/PATRONES DE SOTFWARE/ProyectoPatrones/frontend/src) (Dominio, Aplicación, MVP UI, Flujo Odoo POS) | Vitest / Testing Library | 168 | **100% Aprobadas** |
 | [test_run_week3.py](file:///d:/PATRONES DE SOTFWARE/ProyectoPatrones/scripts/test_run_week3.py) (Precedencia de configuración) | Python unittest | 6 | **100% Aprobadas** |
 | [test_lan_scripts.py](file:///d:/PATRONES DE SOTFWARE/ProyectoPatrones/scripts/test_lan_scripts.py) (Diagnóstico y verificación LAN) | Python unittest | 5 | **100% Aprobadas** |
-| **Total de Pruebas Automatizadas** | | **306** | **100% Aprobadas** |
+| **Total de Pruebas Automatizadas** | | **391** | **100% Aprobadas** |
 | [Pos.IntegrationTests](file:///d:/PATRONES DE SOTFWARE/ProyectoPatrones/backend/tests/Pos.IntegrationTests) (Integración real con Odoo) | .NET 10 / xUnit | 5 | Omitidas (sin Odoo activo) |
 | [semana3-p09.json](file:///d:/PATRONES DE SOTFWARE/ProyectoPatrones/docs/evidencias/semana3-p09.json) (Venta real en Odoo) | Integración Real | 1 | Histórica Verificada |
 

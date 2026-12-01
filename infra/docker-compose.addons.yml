@@ -1,0 +1,7 @@
+# Addons propios del proyecto (pos_sale_approval: ventas bloqueadas por RN-09 y su desbloqueo).
+# Se agrega al arranque con: -f infra/docker-compose.addons.yml (las rutas son relativas a infra/).
+services:
+  odoo:
+    volumes:
+      - ./odoo/addons:/mnt/extra-addons:ro
+    command: ["--addons-path=/usr/lib/python3/dist-packages/odoo/addons,/mnt/extra-addons"]

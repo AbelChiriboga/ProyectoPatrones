@@ -18,7 +18,25 @@ export class UseCaseError extends Error {
 
 const EMPTY_PREVIEW = Object.freeze({ lines: [], subtotal: 0, discountCode: 'none', discount: 0, total: 0 });
 
+export const SALE_RULE_CODE = 'sale.rule_matched';
+
 export function createUseCases({ api, session, pending }) {
+  async function sendSale(owner, request) {
+    try {
+      const result = await api.registerSale(request);
+      if (result.status === 'confirmed') pending.clear(owner);
+      return result;
+    } catch (error) {
+      // RN-09: se conserva la operación (mismo identificador) hasta que un administrador la desbloquee en Odoo.
+      if (error.code === SALE_RULE_CODE) pending.save(owner, { ...request, blocked: true });
+      // Only a definitive pre-send validation allows correcting the cart with a fresh identity.
+      // Aprobación ya usada: la venta pudo registrarse; queda como operación pendiente de consulta.
+      else if (error.code === 'sale.approval_used') pending.save(owner, request);
+      else if ([400, 401, 403, 404, 422].includes(error.status) || error.code === 'sale.total_changed') pending.clear(owner);
+      throw error;
+    }
+  }
+
   return {
     activeSession: () => api.activeSession(),
     quoteSale: (sale) => api.quoteSale(sale),
@@ -28,15 +46,19 @@ export function createUseCases({ api, session, pending }) {
       if (pending.read(owner)) throw new UseCaseError('sale.pending', 'Consulte primero la operación pendiente.');
       const request = { operationId: pending.newId(), sale, paymentMethodId, expectedTotal };
       pending.save(owner, request);
-      try {
-        const result = await api.registerSale(request);
-        if (result.status === 'confirmed') pending.clear(owner);
-        return result;
-      } catch (error) {
-        // Only a definitive pre-send validation allows correcting the cart with a fresh identity.
-        if ([400, 401, 403, 404, 422].includes(error.status) || error.code === 'sale.total_changed') pending.clear(owner);
-        throw error;
-      }
+      return sendSale(owner, request);
+    },
+    // RN-09: venta bloqueada ("Regla cumplida") pendiente de aprobación en Odoo. Se reintenta la MISMA operación.
+    async retryBlockedSale() {
+      const owner = session.read()?.username;
+      const stored = pending.read(owner);
+      if (!stored?.blocked) throw new UseCaseError('sale.no_blocked', 'No hay una venta bloqueada para reintentar.');
+      const { blocked: _blocked, ...request } = stored;
+      return sendSale(owner, request);
+    },
+    discardBlockedSale() {
+      const owner = session.read()?.username;
+      if (pending.read(owner)?.blocked) pending.clear(owner);
     },
     async reconcileSale() {
       const owner = session.read()?.username;

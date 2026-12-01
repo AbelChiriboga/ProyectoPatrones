@@ -208,6 +208,64 @@ public class ApiContractTests : IClassFixture<PosApiTestFactory>
     }
 
     [Fact]
+    public async Task Auth_OdooUserLogin_ReturnsTokenWithOdooLoginAndCashierRole()
+    {
+        var request = new LoginRequest(PosApiTestFactory.OdooUserLogin, PosApiTestFactory.OdooUserPass);
+        var response = await _client.PostAsJsonAsync("/api/v1/auth/login", request);
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        var result = await response.Content.ReadFromJsonAsync<LoginResult>();
+        Assert.NotNull(result);
+        Assert.Equal(PosApiTestFactory.OdooUserLogin, result.Username);
+        Assert.Equal(OperatorRoles.Cashier, result.Role);
+    }
+
+    [Fact]
+    public async Task Auth_ThreeFailedAttempts_Lock_ThenAdminUnlockRestoresAccess()
+    {
+        async Task<HttpResponseMessage> Login(string password) =>
+            await _client.PostAsJsonAsync("/api/v1/auth/login", new LoginRequest(PosApiTestFactory.LockoutUser, password));
+
+        var first = await Login("mala-1");
+        Assert.Equal(HttpStatusCode.Unauthorized, first.StatusCode);
+        Assert.Equal(2, (await first.Content.ReadFromJsonAsync<JsonDocument>())!.RootElement.GetProperty("remainingAttempts").GetInt32());
+
+        var second = await Login("mala-2");
+        Assert.Equal(1, (await second.Content.ReadFromJsonAsync<JsonDocument>())!.RootElement.GetProperty("remainingAttempts").GetInt32());
+
+        var third = await Login("mala-3");
+        Assert.Equal((HttpStatusCode)423, third.StatusCode);
+        var locked = (await third.Content.ReadFromJsonAsync<JsonDocument>())!.RootElement;
+        Assert.Equal("auth.locked", locked.GetProperty("code").GetString());
+        Assert.Contains(PosApiTestFactory.LockoutUser, _factory.LockGateway.Locked);
+
+        // Bloqueada: ni la contraseña correcta entra.
+        Assert.Equal((HttpStatusCode)423, (await Login(PosApiTestFactory.LockoutPass)).StatusCode);
+
+        // Un cajero no puede desbloquear.
+        var cashier = await CreateAuthenticatedClientAsync(PosApiTestFactory.CashierUser, PosApiTestFactory.CashierPass);
+        Assert.Equal(HttpStatusCode.Forbidden, (await cashier.PostAsync($"/api/v1/auth/unlock/{PosApiTestFactory.LockoutUser}", null)).StatusCode);
+
+        // El administrador desbloquea y restaura al usuario archivado en Odoo.
+        var admin = await CreateAuthenticatedClientAsync(PosApiTestFactory.AdminUser, PosApiTestFactory.AdminPass);
+        var unlock = await admin.PostAsync($"/api/v1/auth/unlock/{PosApiTestFactory.LockoutUser}", null);
+        Assert.Equal(HttpStatusCode.OK, unlock.StatusCode);
+        var result = await unlock.Content.ReadFromJsonAsync<UnlockResult>();
+        Assert.True(result!.WasLocked);
+        Assert.True(result.OdooUserRestored);
+        Assert.Contains(4242, _factory.LockGateway.Unlocked);
+
+        Assert.Equal(HttpStatusCode.OK, (await Login(PosApiTestFactory.LockoutPass)).StatusCode);
+    }
+
+    [Fact]
+    public async Task Auth_Unlock_WithoutToken_Returns401()
+    {
+        var response = await _factory.CreateClient().PostAsync("/api/v1/auth/unlock/cualquiera", null);
+        Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+    }
+
+    [Fact]
     public async Task Auth_InvalidPassword_Returns401ProblemDetails()
     {
         var request = new LoginRequest(PosApiTestFactory.CashierUser, "wrong-password");

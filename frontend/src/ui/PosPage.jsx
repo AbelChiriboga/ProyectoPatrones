@@ -1,6 +1,7 @@
 import { useEffect, useState, useCallback, useMemo, useRef, useSyncExternalStore } from 'react';
 import { Cart, lineSubtotal } from '../domain/cart.js';
 import SalesPanel from './SalesPanel.jsx';
+import { RuleWarning } from './SalesViews.jsx';
 import QuantityInput from './QuantityInput.jsx';
 import CatalogPanel from './CatalogPanel.jsx';
 import { createCatalogPresenter } from './catalogPresenter.js';
@@ -145,6 +146,7 @@ export default function PosPage({ useCases, username, onLogout, initialView = 'v
               <dt>Descuento</dt><dd>{currentPreview ? `− ${displayAmount(currentPreview.discount)}` : 'Por verificar'}</dd>
               <dt>Total provisional · sin impuestos</dt><dd className="total">{currentPreview ? displayAmount(currentPreview.total) : 'Por verificar'}</dd></dl>
             <p className="hint" role="status">{previewLoading ? 'Verificando precios y descuento…' : 'El importe final se consulta en el paso Cobro.'}</p>
+            <RuleWarning message={currentPreview?.ruleMessage} />
             {previewError && <p className="error" role="alert">{previewError}</p>}
           </div>
         </section>

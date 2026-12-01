@@ -4,7 +4,8 @@ public sealed record CheckoutRequest(int SessionId, IReadOnlyList<SaleLineReques
 public sealed record RegisterSaleRequest(Guid OperationId, CheckoutRequest Sale, int PaymentMethodId, decimal ExpectedTotal);
 public sealed record PaymentMethodDto(int Id, string Name);
 public sealed record CheckoutLine(int ProductId, int Quantity, decimal UnitPrice, decimal DiscountPercent, decimal Net, decimal Tax, IReadOnlyList<int> TaxIds);
-public sealed record CheckoutDto(int SessionId, string Currency, decimal Total, IReadOnlyList<CheckoutLine> Lines, IReadOnlyList<PaymentMethodDto> Methods);
+/// <summary>RuleMessage: aviso de una regla de bloqueo (RN-09, "Regla cumplida"); null si ninguna se cumple.</summary>
+public sealed record CheckoutDto(int SessionId, string Currency, decimal Total, IReadOnlyList<CheckoutLine> Lines, IReadOnlyList<PaymentMethodDto> Methods, string? RuleMessage = null);
 public sealed record SaleDetail(int Id, Guid Uuid, string Reference, string State, string Currency, decimal Total, decimal Tax, decimal Paid, int SessionId, IReadOnlyList<CheckoutLine> Lines, IReadOnlyList<PaymentMethodDto> Methods);
 public sealed record OperationResult(Guid OperationId, string Status, SaleDetail? Sale = null);
 public sealed record SaleOperation(Guid Id, string Owner, string Fingerprint, RegisterSaleRequest Request);

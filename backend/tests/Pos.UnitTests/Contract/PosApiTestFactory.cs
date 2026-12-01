@@ -22,6 +22,8 @@ public class PosApiTestFactory : WebApplicationFactory<Program>
     public const string CashierPass = "cajero123";
     public const string Cashier2User = "cajero2";
     public const string Cashier2Pass = "cajero2_pass";
+    public const string LockoutUser = "bloqueo1";
+    public const string LockoutPass = "bloqueo1_pass";
 
     private readonly string _testJournalPath = Path.Combine(Path.GetTempPath(), "pos-test-journal-" + Guid.NewGuid().ToString("N"));
 
@@ -41,6 +43,10 @@ public class PosApiTestFactory : WebApplicationFactory<Program>
                 ["Odoo:Database"] = "pos_db",
                 ["Odoo:ApiKey"] = "test-odoo-key",
                 ["Sales:JournalPath"] = _testJournalPath,
+                ["Auth:Lockout:StorePath"] = Path.Combine(_testJournalPath, "login-attempts.json"),
+                ["Auth:Lockout:MaxFailedAttempts"] = "3",
+                // Los escenarios históricos venden 2 × 120 USD; RN-09 se prueba aparte (SaleRuleContractTests).
+                ["Sales:Rules:EvenItemsOverAmount:Enabled"] = "false",
                 ["Auth:Operators:0:Username"] = AdminUser,
                 ["Auth:Operators:0:Password"] = AdminPass,
                 ["Auth:Operators:0:Role"] = OperatorRoles.Admin,
@@ -50,6 +56,9 @@ public class PosApiTestFactory : WebApplicationFactory<Program>
                 ["Auth:Operators:2:Username"] = Cashier2User,
                 ["Auth:Operators:2:Password"] = Cashier2Pass,
                 ["Auth:Operators:2:Role"] = OperatorRoles.Cashier,
+                ["Auth:Operators:3:Username"] = LockoutUser,
+                ["Auth:Operators:3:Password"] = LockoutPass,
+                ["Auth:Operators:3:Role"] = OperatorRoles.Cashier,
             });
         });
 
@@ -69,7 +78,44 @@ public class PosApiTestFactory : WebApplicationFactory<Program>
 
             // Sale gateway stub
             services.AddScoped<ISaleGateway, FakeSaleGateway>();
+
+            // Directorio de usuarios de Odoo stub (login con usuarios creados en Odoo)
+            services.AddScoped<IOperatorDirectory, FakeOperatorDirectory>();
+
+            // Archivado en Odoo stub (registra llamadas, no toca ningún Odoo)
+            services.AddSingleton<IUserLockGateway>(LockGateway);
         });
+    }
+
+    public const string OdooUserLogin = "maria@pos.test";
+    public const string OdooUserPass = "maria-odoo-pass";
+
+    public FakeUserLockGateway LockGateway { get; } = new();
+
+    public sealed class FakeUserLockGateway : IUserLockGateway
+    {
+        public System.Collections.Concurrent.ConcurrentBag<string> Locked { get; } = [];
+        public System.Collections.Concurrent.ConcurrentBag<int> Unlocked { get; } = [];
+
+        public Task<int?> LockAsync(string username, CancellationToken cancellationToken)
+        {
+            Locked.Add(username);
+            return Task.FromResult<int?>(4242);
+        }
+
+        public Task UnlockAsync(int archivedUserId, CancellationToken cancellationToken)
+        {
+            Unlocked.Add(archivedUserId);
+            return Task.CompletedTask;
+        }
+    }
+
+    private sealed class FakeOperatorDirectory : IOperatorDirectory
+    {
+        public Task<AuthenticatedOperator?> AuthenticateAsync(string username, string password, CancellationToken cancellationToken) =>
+            Task.FromResult(string.Equals(username, OdooUserLogin, StringComparison.OrdinalIgnoreCase) && password == OdooUserPass
+                ? new AuthenticatedOperator(OdooUserLogin, OperatorRoles.Cashier)
+                : null);
     }
 
     private sealed class FakeProductCatalog : IProductCatalog

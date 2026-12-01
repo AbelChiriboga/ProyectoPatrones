@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="pos_sale_block_view_list" model="ir.ui.view">
+        <field name="name">pos.sale.block.list</field>
+        <field name="model">pos.sale.block</field>
+        <field name="arch" type="xml">
+            <list create="false" decoration-danger="state == 'blocked'" decoration-success="state == 'approved'" decoration-muted="state == 'used'">
+                <field name="create_date" string="Fecha"/>
+                <field name="cashier"/>
+                <field name="units"/>
+                <field name="amount_total"/>
+                <field name="currency"/>
+                <field name="rule_name"/>
+                <field name="state" widget="badge"/>
+                <button name="action_approve" type="object" string="Desbloquear" icon="fa-unlock"
+                        invisible="state != 'blocked'" groups="point_of_sale.group_pos_manager,base.group_system"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="pos_sale_block_view_form" model="ir.ui.view">
+        <field name="name">pos.sale.block.form</field>
+        <field name="model">pos.sale.block</field>
+        <field name="arch" type="xml">
+            <form create="false" edit="false">
+                <header>
+                    <button name="action_approve" type="object" string="Desbloquear" class="btn-primary"
+                            invisible="state != 'blocked'" groups="point_of_sale.group_pos_manager,base.group_system"
+                            confirm="¿Desbloquear esta venta? El cajero podrá reintentar el cobro de la misma compra."/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="rule_name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="cashier"/>
+                            <field name="units"/>
+                            <field name="amount_total"/>
+                            <field name="currency"/>
+                        </group>
+                        <group>
+                            <field name="operation_id"/>
+                            <field name="create_date" string="Bloqueada el"/>
+                            <field name="approved_by"/>
+                            <field name="approved_at"/>
+                        </group>
+                    </group>
+                    <field name="line_ids">
+                        <list>
+                            <field name="product_id"/>
+                            <field name="qty"/>
+                            <field name="price_unit"/>
+                            <field name="subtotal"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="pos_sale_block_view_search" model="ir.ui.view">
+        <field name="name">pos.sale.block.search</field>
+        <field name="model">pos.sale.block</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="cashier"/>
+                <field name="operation_id"/>
+                <filter name="blocked" string="Bloqueadas" domain="[('state', '=', 'blocked')]"/>
+                <filter name="approved" string="Desbloqueadas" domain="[('state', '=', 'approved')]"/>
+                <filter name="used" string="Usadas" domain="[('state', '=', 'used')]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="pos_sale_block_action" model="ir.actions.act_window">
+        <field name="name">Ventas bloqueadas</field>
+        <field name="res_model">pos.sale.block</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_blocked': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No hay ventas bloqueadas</p>
+            <p>Aquí aparecen las ventas del POS que cumplen la regla "número par de productos agregados al detalle y total mayor a 200".
+               Un administrador puede desbloquearlas para que el cajero reintente el cobro.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_pos_sale_block" name="Ventas bloqueadas" parent="point_of_sale.menu_point_root"
+              action="pos_sale_block_action" sequence="25"
+              groups="point_of_sale.group_pos_user"/>
+</odoo>

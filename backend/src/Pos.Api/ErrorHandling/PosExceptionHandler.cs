@@ -20,6 +20,7 @@ public sealed class PosExceptionHandler(IProblemDetailsService problemDetails, I
             DomainException e => (StatusCodes.Status422UnprocessableEntity, e.Code, "Regla de negocio incumplida"),
             NotFoundException e => (StatusCodes.Status404NotFound, e.Code, "Recurso no encontrado"),
             AuthenticationFailedException e => (StatusCodes.Status401Unauthorized, e.Code, "No autenticado"),
+            Pos.Application.Auth.AccountLockedException e => (StatusCodes.Status423Locked, e.Code, "Cuenta bloqueada"),
             IntegrationException { Kind: IntegrationFailureKind.Timeout } =>
                 (StatusCodes.Status504GatewayTimeout, "odoo.timeout", "Odoo no respondió a tiempo"),
             IntegrationException { Kind: IntegrationFailureKind.Unavailable } =>
@@ -33,7 +34,7 @@ public sealed class PosExceptionHandler(IProblemDetailsService problemDetails, I
             logger.LogError(exception, "Fallo procesando {Path}", httpContext.Request.Path);
 
         httpContext.Response.StatusCode = status;
-        return await problemDetails.TryWriteAsync(new ProblemDetailsContext
+        var context = new ProblemDetailsContext
         {
             HttpContext = httpContext,
             Exception = exception,
@@ -45,6 +46,17 @@ public sealed class PosExceptionHandler(IProblemDetailsService problemDetails, I
                 Detail = status == StatusCodes.Status500InternalServerError ? "Ocurrió un error inesperado." : exception.Message,
                 Extensions = { ["code"] = code },
             },
-        });
+        };
+        if (exception is AuthenticationFailedException { RemainingAttempts: { } remaining })
+            context.ProblemDetails.Extensions["remainingAttempts"] = remaining;
+        if (exception is Pos.Application.Sales.SaleBlockedException blocked)
+        {
+            // RN-09: la misma operación se reintenta cuando un administrador la desbloquea en Odoo.
+            context.ProblemDetails.Extensions["approvalStatus"] = blocked.State.ToString().ToLowerInvariant();
+            context.ProblemDetails.Extensions["operationId"] = blocked.OperationId;
+        }
+        if (exception is Pos.Application.Auth.AccountLockedException)
+            context.ProblemDetails.Extensions["locked"] = true;
+        return await problemDetails.TryWriteAsync(context);
     }
 }

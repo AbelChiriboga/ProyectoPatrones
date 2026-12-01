@@ -19,6 +19,8 @@ dist/
 
 # Durable operation journal (retain across restarts)
 .pos-operations/
+# Login lockout counters (retain across restarts)
+.pos-login-attempts/
 
 # Performance test databases
 *.db

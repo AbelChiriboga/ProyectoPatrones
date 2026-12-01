@@ -2,6 +2,7 @@ import { parseHistorySearch } from '../application/historyQuery.js';
 import {
   UNCERTAIN_SALE_MESSAGE,
   classifySaleOutcome,
+  isSaleRuleError,
   mapSaleFailureMessage,
 } from './salesErrors.js';
 
@@ -12,7 +13,7 @@ export function createSalesPresenter(useCases, onConfirmed = () => {}) {
   let historyTimer;
   const cancelHistory = () => { clearTimeout(historyTimer); historyGeneration += 1; };
   let lastHistoryRequest = { cursor: 0, query: '', cursors: [0], index: 0 };
-  let state = { key: '', quote: null, method: '', reviewAccepted: false, busy: '', error: '', message: '', notice: '', outcome: 'idle',
+  let state = { key: '', quote: null, method: '', reviewAccepted: false, busy: '', error: '', message: '', notice: '', outcome: 'idle', ruleBlocked: false,
     pending: useCases.pendingSale(), history: [], historyLoaded: false, historyStatus: 'idle', historyError: '', historyTerm: '', historySearchError: '', historyQuery: '', historyCursors: [0], historyIndex: 0, historyHasMore: false, historyNextBeforeId: null, detail: null, detailOpen: false, detailId: null, detailStatus: 'idle', detailError: '', resultSale: null };
   const listeners = new Set();
   const patch = changes => { state = { ...state, ...changes }; listeners.forEach(fn => fn()); };
@@ -22,7 +23,8 @@ export function createSalesPresenter(useCases, onConfirmed = () => {}) {
     try { await work(); }
     catch (error) {
       const ctx = { readOnly, hasPending: Boolean(useCases.pendingSale()) };
-      patch({ error: mapSaleFailureMessage(error, ctx), outcome: classifySaleOutcome(error, ctx) });
+      // RN-09: la venta queda bloqueada (sin cobro) hasta que cambie el carrito.
+      patch({ error: mapSaleFailureMessage(error, ctx), outcome: classifySaleOutcome(error, ctx), ruleBlocked: isSaleRuleError(error) });
     } finally { patch({ busy: '', pending: useCases.pendingSale() }); }
     return true;
   }
@@ -63,7 +65,7 @@ export function createSalesPresenter(useCases, onConfirmed = () => {}) {
     setSale(value) {
       sale = value;
       const key = saleKey(value);
-      if (key !== state.key) patch({ key, quote: null, method: '', reviewAccepted: false,
+      if (key !== state.key) patch({ key, quote: null, method: '', reviewAccepted: false, ruleBlocked: false,
         notice: state.quote ? 'La cotización anterior dejó de estar vigente al cambiar la venta. Consulte el total nuevamente.' : state.notice });
     },
     selectMethod(value) { if (!state.busy && state.quote?.methods.some(method => String(method.id) === String(value))) patch({ method: value }); },
@@ -79,7 +81,7 @@ export function createSalesPresenter(useCases, onConfirmed = () => {}) {
       });
     },
     confirm() {
-      if (state.busy || state.pending || !state.quote || !state.method || !state.reviewAccepted) return Promise.resolve(false);
+      if (state.busy || state.pending || state.ruleBlocked || !state.quote || !state.method || !state.reviewAccepted) return Promise.resolve(false);
       const quote = state.quote, requested = sale, method = Number(state.method);
       patch({ detail: null, resultSale: null });
       return run('Registrando venta y efectivo…', async () => {
@@ -88,6 +90,17 @@ export function createSalesPresenter(useCases, onConfirmed = () => {}) {
       });
     },
     reconcile: () => run('Consultando operación…', async () => { patch({ detail: null, resultSale: null }); result(await useCases.reconcileSale()); }),
+    // RN-09: reintenta la MISMA operación bloqueada; se registra solo si un administrador la desbloqueó en Odoo.
+    retryBlocked() {
+      if (state.busy || !state.pending?.blocked) return Promise.resolve(false);
+      return run('Reintentando cobro…', async () => { patch({ detail: null, resultSale: null }); result(await useCases.retryBlockedSale()); });
+    },
+    discardBlocked() {
+      if (state.busy || !state.pending?.blocked) return false;
+      useCases.discardBlockedSale();
+      patch({ pending: useCases.pendingSale(), ruleBlocked: false, error: '', message: '', outcome: 'idle' });
+      return true;
+    },
     dispose() { cancelHistory(); detailGeneration += 1; activeView = null; },
     editHistorySearch(value) {
       let query;

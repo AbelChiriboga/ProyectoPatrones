@@ -4,6 +4,7 @@ using System.Text.Json;
 using Pos.Application.Common;
 using Pos.Application.Sessions;
 using Pos.Domain.Common;
+using Pos.Domain.Sales;
 
 namespace Pos.Application.Sales;
 
@@ -11,11 +12,20 @@ public sealed class SaleWorkflow(
     PreviewSaleUseCase preview,
     IPosSessionGateway sessions,
     ISaleGateway gateway,
-    ISaleOperationStore store)
+    ISaleOperationStore store,
+    IEnumerable<ISaleRule>? rules = null,
+    ISaleApprovalGateway? approvals = null)
 {
     private const int MaxQuantityPerLine = 100000;
 
+    /// <summary>Cotización oficial; si una regla de bloqueo se cumple solo avisa (RuleMessage), sin crear registros.</summary>
     public async Task<CheckoutDto> QuoteAsync(CheckoutRequest request, CancellationToken ct)
+    {
+        var quote = await QuoteWithoutRulesAsync(request, ct);
+        return MatchedRule(request, quote) is { } rule ? quote with { RuleMessage = rule.Message } : quote;
+    }
+
+    private async Task<CheckoutDto> QuoteWithoutRulesAsync(CheckoutRequest request, CancellationToken ct)
     {
         ValidateCheckoutLines(request.Lines);
         var session = await sessions.FindActiveAsync(ct) ?? throw new DomainException("session.none_open", "Abra una sesión POS.");
@@ -27,6 +37,40 @@ public sealed class SaleWorkflow(
         return await gateway.QuoteAsync(salePreview, session.Id, ct);
     }
 
+    /// <summary>RN-09: se evalúa con el total final de la cotización (descuento e impuestos).</summary>
+    private ISaleRule? MatchedRule(CheckoutRequest request, CheckoutDto quote) =>
+        (rules ?? []).FirstOrDefault(r => r.IsSatisfiedBy(
+            new SaleRuleContext(request.Lines.Select(l => (l.ProductId, l.Quantity)).ToList(), quote.Total)));
+
+    /// <summary>
+    /// Venta que cumple una regla: solo se registra si un administrador la desbloqueó en Odoo.
+    /// Sin bloqueo previo lo crea (estado "blocked"); cualquier fallo con Odoo impide registrar (fail closed).
+    /// </summary>
+    private async Task<SaleBlock> EnsureApprovedAsync(ISaleRule rule, string owner, RegisterSaleRequest request, CheckoutDto quote, CancellationToken ct)
+    {
+        if (approvals is null)
+            throw new SaleBlockedException(rule, request.OperationId, SaleApprovalState.Blocked);
+
+        var block = await approvals.FindAsync(request.OperationId, ct);
+        if (block is null)
+        {
+            var distinctProducts = request.Sale.Lines.Select(l => l.ProductId).Distinct().Count();
+            var lines = quote.Lines.Select(l => new SaleBlockLine(l.ProductId, l.Quantity, l.UnitPrice)).ToList();
+            await approvals.CreateAsync(new SaleBlockRequest(
+                request.OperationId, owner, distinctProducts, quote.Total, quote.Currency, lines,
+                $"{rule.Message}: {distinctProducts} productos en el detalle (par) y total mayor a 200"), ct);
+            throw new SaleBlockedException(rule, request.OperationId, SaleApprovalState.Blocked);
+        }
+
+        return block.State switch
+        {
+            SaleApprovalState.Approved => block,
+            SaleApprovalState.Used => throw new SaleConflictException(
+                "La aprobación de esta venta ya fue utilizada; consulte la operación.", "sale.approval_used"),
+            _ => throw new SaleBlockedException(rule, request.OperationId, SaleApprovalState.Blocked),
+        };
+    }
+
     public async Task<OperationResult> RegisterAsync(string owner, RegisterSaleRequest request, CancellationToken ct)
     {
         if (request.OperationId == Guid.Empty || request.Sale is null || request.PaymentMethodId <= 0)
@@ -36,11 +80,16 @@ public sealed class SaleWorkflow(
         if (store.Read(request.OperationId) is { } existing)
             return await ResolveExistingOperationAsync(owner, fingerprint, existing, ct);
 
-        var quote = await QuoteAsync(request.Sale, ct);
+        var quote = await QuoteWithoutRulesAsync(request.Sale, ct);
         if (!quote.Methods.Any(m => m.Id == request.PaymentMethodId))
             throw new DomainException("payment.invalid_method", "Seleccione efectivo habilitado en esta sesión.");
         if (quote.Total != request.ExpectedTotal)
             throw new SaleConflictException("El total cambió; vuelva a consultar la cotización.", "sale.total_changed");
+
+        // RN-09: una venta que cumple la regla nunca llega a Odoo sin el desbloqueo de un administrador.
+        var approval = MatchedRule(request.Sale, quote) is { } rule
+            ? await EnsureApprovedAsync(rule, owner, request, quote, ct)
+            : null;
 
         if (!store.TryCreate(new(request.OperationId, owner, fingerprint, canonical)))
         {
@@ -50,15 +99,25 @@ public sealed class SaleWorkflow(
         }
 
         // Durable claim precedes any network write. An abandoned claim is never sent again.
+        OperationResult result;
         try
         {
             await gateway.SendAsync(request.OperationId, quote, request.PaymentMethodId, ct);
-            return await StatusAsync(owner, request.OperationId, ct);
+            result = await StatusAsync(owner, request.OperationId, ct);
         }
         catch (Exception e) when (e is IntegrationException or OperationCanceledException)
         {
             return new(request.OperationId, "uncertain");
         }
+
+        // La aprobación se consume solo con la venta confirmada; si falla el marcado, el diario local
+        // ya garantiza que esta operación no se vuelva a enviar.
+        if (approval is not null && approvals is not null && result.Status == "confirmed")
+        {
+            try { await approvals.MarkUsedAsync(approval.Id, ct); }
+            catch (IntegrationException) { }
+        }
+        return result;
     }
 
     public async Task<OperationResult> StatusAsync(string owner, Guid id, CancellationToken ct)

@@ -155,6 +155,10 @@ builder.Services.AddCors(options => options.AddPolicy(FrontendCors, policy =>
 
 var app = builder.Build();
 
+// Sin la API key de administrador, el bloqueo por intentos fallidos funciona solo en el POS (no archiva en Odoo).
+if (string.IsNullOrWhiteSpace(app.Configuration["Odoo:AdminApiKey"]))
+    app.Logger.LogWarning("Odoo:AdminApiKey no está configurada: los usuarios bloqueados por intentos fallidos no se archivarán en Odoo (el bloqueo del POS sigue activo).");
+
 app.UseExceptionHandler();
 
 // Middleware de versionamiento formal de la API (añade headers y valida X-Api-Version)

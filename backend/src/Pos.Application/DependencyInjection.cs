@@ -25,7 +25,14 @@ public static class DependencyInjection
         services.AddScoped<SaleWorkflow>();
         services.AddScoped<SearchSalesHistoryUseCase>();
         services.AddScoped<ListDiscountsUseCase>();
-        services.AddScoped<LoginUseCase>();
+        // Login: Decorator de bloqueo (N intentos) sobre la cadena operadores configurados → usuarios de Odoo.
+        services.AddScoped<IOperatorCredentialVerifier>(sp => new LockoutOperatorAuthenticator(
+            new ChainedOperatorAuthenticator(sp.GetRequiredService<IOperatorAuthenticator>(), sp.GetService<IOperatorDirectory>()),
+            sp.GetRequiredService<ILoginAttemptStore>(),
+            sp.GetRequiredService<IUserLockGateway>(),
+            sp.GetService<LockoutOptions>() ?? new LockoutOptions()));
+        services.AddScoped(sp => new LoginUseCase(sp.GetRequiredService<IOperatorCredentialVerifier>(), sp.GetRequiredService<ITokenIssuer>()));
+        services.AddScoped<UnlockOperatorUseCase>();
         services.AddScoped<GetSalesReportUseCase>();
         return services;
     }

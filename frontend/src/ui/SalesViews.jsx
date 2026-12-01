@@ -17,10 +17,23 @@ export function VerifiedDetail({ sale, showHeading = true }) {
     <p className="hint">Métodos registrados: {sale.methods.map(method => method.name).join(', ') || 'No informados'}</p>
   </article>;
 }
+// RN-09: aviso previo; el cobro quedará bloqueado hasta que un administrador lo desbloquee en Odoo.
+export function RuleWarning({ message }) {
+  if (!message) return null;
+  return <div className="notice notice-warning" role="status" data-testid="rule-warning">
+    <div className="panel-heading">
+      <strong>{message}</strong>
+      <span className="order-state state-cancel">Estado al confirmar: Bloqueado</span>
+    </div>
+    <p>Al confirmar el cobro, la venta quedará bloqueada hasta que un administrador la desbloquee en Odoo.</p>
+  </div>;
+}
+
 export function QuoteReview({ quote, cart }) {
   const totals = quoteSummary(quote);
   return <section className="card review-panel" aria-labelledby="review-title">
     <p className="eyebrow">Cotización vigente</p><h2 id="review-title">Revisión de la venta</h2>
+    <RuleWarning message={quote.ruleMessage} />
     <ul className="review-lines">{quote.lines.map(line => <li key={line.productId}>
       <div className="review-line-heading"><strong>{cart.lines.find(item => item.productId === line.productId)?.name ?? `Producto ${line.productId}`}</strong><span>{line.quantity} unidades</span></div>
       <span>{displayAmount(line.unitPrice, quote.currency)} c/u · descuento {line.discountPercent}%</span>

@@ -16,11 +16,14 @@
 - Auth JWT y Roles: claims Admin/Cashier, historial filtrado por cajero, reportes consolidados y AdminReportPage.
 - Benchmark 1M: 5M filas en db aislada (puerto 5433); todas las consultas < 800 ms << 3 s (docs/BENCHMARK_1M.md).
 - Trazabilidad y Decisiones: MATRIZ_TRAZABILIDAD.md (RF-01 a RF-21, RN-01 a RN-08, P01 a P15) y DECISIONES_DISENO.md (9 decisiones).
-- `npm --prefix frontend test`: 156 aprobadas en 14 archivos; 0 fallidas.
+- `npm --prefix frontend test`: 168 aprobadas en 16 archivos; 0 fallidas.
 - `npm --prefix frontend run build`: correcto (dist generado, 0 errores).
 - `dotnet build backend/PosOdoo.slnx --artifacts-path <temporal>`: 0 errores, 0 advertencias.
-- `dotnet test backend/tests/Pos.UnitTests --artifacts-path <temporal>`: 139 aprobadas (111 unitarias + 28 E2E/contrato), 0 fallidas.
+- `dotnet test backend/tests/Pos.UnitTests --artifacts-path <temporal>`: 212 aprobadas (178 unitarias + 34 E2E/contrato), 0 fallidas.
 - `py -B scripts/test_run_week3.py`: 6 aprobadas, 0 fallidas.
 - `py -B scripts/test_lan_scripts.py`: 5 aprobadas, 0 fallidas.
-- Total pruebas automatizadas: 306 aprobadas al 100%. 5 integraciones omitidas por no tener Odoo activo.
+- Total pruebas automatizadas: 391 aprobadas al 100%. 5 integraciones omitidas por no tener Odoo activo.
 - Sin navegador/GUI ni afirmación de validación visual. Sin ventas reales ni alteración de credenciales.
+- 2026-12-01 Login con usuarios de Odoo: LoginUseCase encadena operadores configurados → OdooOperatorDirectory (rol por grupo POS); +16 pruebas.
+- 2026-12-01 Bloqueo tras 3 intentos: Decorator LockoutOperatorAuthenticator, 401 con intentos / 423, unlock Admin, archivado Odoo con Odoo:AdminApiKey; +29 pruebas.
+- 2026-12-01 RN-09 "Regla cumplida" (productos distintos pares en detalle y total > 200): Specification (`DistinctProducts`) + addon Odoo pos_sale_approval (Ventas bloqueadas, Desbloquear) + reintento de la misma operación; +40 pruebas.

@@ -1,11 +1,14 @@
 // Adaptador HTTP del puerto "api": habla con la API .NET (nunca directamente con Odoo).
 
 export class ApiError extends Error {
-  constructor(status, code, message) {
+  constructor(status, code, message, details = {}) {
     super(message);
     this.name = 'ApiError';
     this.status = status;
     this.code = code;
+    // Datos adicionales del ProblemDetails (p. ej. remainingAttempts en el login).
+    this.remainingAttempts = Number.isInteger(details.remainingAttempts) ? details.remainingAttempts : null;
+    this.locked = details.locked === true || status === 423;
   }
 }
 
@@ -35,7 +38,7 @@ export function createHttpPosApi({ baseUrl, getToken, onUnauthorized, fetchFn = 
     if (!response.ok) {
       // La API responde siempre con ProblemDetails: { detail, code }.
       const problem = await response.json().catch(() => ({}));
-      throw new ApiError(response.status, problem.code ?? 'server.error', problem.detail ?? 'Ocurrió un error inesperado.');
+      throw new ApiError(response.status, problem.code ?? 'server.error', problem.detail ?? 'Ocurrió un error inesperado.', problem);
     }
     return response.json();
   }

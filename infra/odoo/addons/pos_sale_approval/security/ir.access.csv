@@ -1,0 +1,5 @@
+id,name,model_id,group_id/id,operation,domain
+access_pos_sale_block_user,pos.sale.block usuario POS,pos.sale.block,point_of_sale.group_pos_user,cr,
+access_pos_sale_block_manager,pos.sale.block administrador POS,pos.sale.block,point_of_sale.group_pos_manager,crud,
+access_pos_sale_block_line_user,pos.sale.block.line usuario POS,pos.sale.block.line,point_of_sale.group_pos_user,cr,
+access_pos_sale_block_line_manager,pos.sale.block.line administrador POS,pos.sale.block.line,point_of_sale.group_pos_manager,crud,

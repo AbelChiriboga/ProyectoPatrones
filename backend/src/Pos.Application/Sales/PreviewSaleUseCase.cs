@@ -11,13 +11,13 @@ public sealed record SaleLineRequest(int ProductId, int Quantity);
 public sealed record SaleLineDto(int ProductId, string ProductName, decimal UnitPrice, int Quantity, decimal Subtotal);
 
 public sealed record SalePreviewDto(
-    IReadOnlyList<SaleLineDto> Lines, decimal Subtotal, string DiscountCode, decimal Discount, decimal Total);
+    IReadOnlyList<SaleLineDto> Lines, decimal Subtotal, string DiscountCode, decimal Discount, decimal Total, string? RuleMessage = null);
 
 /// <summary>
 /// RF-03 a RF-08: calcula el total provisional del carrito con los precios reales de Odoo (RN-03)
 /// y aplica una política de descuento autorizada (RN-04).
 /// </summary>
-public sealed class PreviewSaleUseCase(IProductCatalog catalog, DiscountPolicyRegistry discounts)
+public sealed class PreviewSaleUseCase(IProductCatalog catalog, DiscountPolicyRegistry discounts, IEnumerable<ISaleRule>? rules = null)
 {
     public const int MaxLines = 100;
 
@@ -50,6 +50,9 @@ public sealed class PreviewSaleUseCase(IProductCatalog catalog, DiscountPolicyRe
         var lines = sale.Lines
             .Select(l => new SaleLineDto(l.ProductId, l.ProductName, l.UnitPrice, l.Quantity, l.Subtotal))
             .ToList();
-        return new SalePreviewDto(lines, sale.Subtotal, policy.Code, discount, sale.Subtotal - discount);
+        var total = sale.Subtotal - discount;
+        // RN-09: solo se avisa (sin bloquear) con el total provisional; el bloqueo se decide al registrar.
+        var matched = (rules ?? []).FirstOrDefault(r => r.IsSatisfiedBy(new SaleRuleContext(sale.Lines.Select(l => (l.ProductId, l.Quantity)).ToList(), total)));
+        return new SalePreviewDto(lines, sale.Subtotal, policy.Code, discount, total, matched?.Message);
     }
 }

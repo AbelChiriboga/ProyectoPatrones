@@ -5,12 +5,29 @@ import { displayAmount } from './salesViewModel.js';
 
 function OperationMessage({ state }) {
   if (!state.busy && !state.message && !state.error) return null;
+  if (!state.busy && state.pending?.blocked && state.outcome === 'rejected') return null;
   const title = { confirmed: 'Operación confirmada', uncertain: 'Resultado incierto', rejected: 'Operación rechazada', error: 'Consulta no disponible', idle: 'Procesando' }[state.outcome];
   return <div className={`notice notice-${state.busy ? 'info' : state.outcome}`} role={state.error ? 'alert' : 'status'} aria-live="polite">
     <strong>{state.busy ? state.busy : title}</strong>
     {!state.busy && <p>{state.error || state.message}</p>}
     {!state.busy && state.outcome === 'uncertain' && <a href="#operaciones">Consultar la operación pendiente</a>}
     {!state.busy && state.resultSale && <p className="result-amount">{state.resultSale.reference} · {displayAmount(state.resultSale.total, state.resultSale.currency)}</p>}
+  </div>;
+}
+
+// RN-09: venta bloqueada por la regla; se conserva la operación hasta que un administrador la desbloquee en Odoo.
+export function BlockedSaleNotice({ state, onRetry, onDiscard }) {
+  if (!state.pending?.blocked) return null;
+  return <div className="notice notice-rejected blocked-sale" role="alert" data-testid="blocked-sale">
+    <div className="panel-heading">
+      <strong>Regla cumplida</strong>
+      <span className="order-state state-cancel">Estado: Bloqueado <small>(blocked)</small></span>
+    </div>
+    <p>Pendiente de aprobación en Odoo. Pida a un administrador que la desbloquee en Punto de Venta → Ventas bloqueadas y luego reintente el cobro de esta misma compra.</p>
+    <div className="dialog-actions">
+      <button type="button" disabled={!!state.busy} onClick={onRetry}>Reintentar cobro</button>
+      <button type="button" className="secondary" disabled={!!state.busy} onClick={onDiscard}>Descartar venta bloqueada</button>
+    </div>
   </div>;
 }
 
@@ -47,7 +64,7 @@ export default function SalesPanel({ useCases, cart, discountCode, onLockChange,
   useEffect(() => {
     const handleOnline = () => {
       setIsOnline(true);
-      if (state.pending) presenter.reconcile();
+      if (state.pending && !state.pending.blocked) presenter.reconcile();
     };
     const handleOffline = () => setIsOnline(false);
     window.addEventListener('online', handleOnline);
@@ -69,7 +86,8 @@ export default function SalesPanel({ useCases, cart, discountCode, onLockChange,
 
   if (view === 'venta') return <div className="sale-next">
     <OperationMessage state={state} />
-    {state.pending && <div className="notice notice-uncertain" role="status">Hay una operación pendiente. <a href="#operaciones">Consulta su resultado antes de cobrar otra vez.</a></div>}
+    <BlockedSaleNotice state={state} onRetry={() => presenter.retryBlocked()} onDiscard={() => presenter.discardBlocked()} />
+    {state.pending && !state.pending.blocked && <div className="notice notice-uncertain" role="status">Hay una operación pendiente. <a href="#operaciones">Consulta su resultado antes de cobrar otra vez.</a></div>}
     {state.notice && <p className="notice notice-warning" role="status">{state.notice}</p>}
     <div className="action-bar"><div><strong>Siguiente paso: revisar y cobrar</strong><p className="hint">Consulta el total final y confirma únicamente el efectivo exacto.</p></div>
       <button type="button" disabled={!!state.busy || !!state.pending || cart.isEmpty} onClick={onContinue}>Revisar y continuar a cobro <span aria-hidden="true">→</span></button></div>
@@ -81,9 +99,10 @@ export default function SalesPanel({ useCases, cart, discountCode, onLockChange,
     {view === 'cobro' && <>
       <div className="checkout-toolbar"><a href="#venta" className="back-link">← Volver a venta</a>
         <button type="button" className="secondary" disabled={!!state.busy || !!state.pending || cart.isEmpty} onClick={() => syncSale(presenter.quote)}>Consultar total con impuestos</button></div>
-      {state.pending && <div className="notice notice-uncertain" role="status">Hay un cobro con resultado pendiente. <a href="#operaciones">Consultar antes de realizar otra operación</a>.</div>}
+      <BlockedSaleNotice state={state} onRetry={() => presenter.retryBlocked()} onDiscard={() => presenter.discardBlocked()} />
+      {state.pending && !state.pending.blocked && <div className="notice notice-uncertain" role="status">Hay un cobro con resultado pendiente. <a href="#operaciones">Consultar antes de realizar otra operación</a>.</div>}
       {state.notice && <p className="notice notice-warning" role="status">{state.notice}</p>}
-      {!quote && !state.busy && <div className="card empty-state"><strong>{cart.isEmpty ? 'No hay productos para cotizar' : 'No hay cotización vigente'}</strong>
+      {!quote && !state.busy && !state.pending && <div className="card empty-state"><strong>{cart.isEmpty ? 'No hay productos para cotizar' : 'No hay cotización vigente'}</strong>
         <p>{cart.isEmpty ? 'Regresa a Venta para preparar el carrito.' : 'Consulta el total con impuestos antes de confirmar. Una cotización anterior no autoriza un nuevo cobro.'}</p></div>}
       {quote && <div className="checkout-columns">
         <QuoteReview quote={quote} cart={cart} />
@@ -132,7 +151,7 @@ export default function SalesPanel({ useCases, cart, discountCode, onLockChange,
 
           <label className="check-label"><input type="checkbox" checked={state.reviewAccepted} disabled={!!state.busy || !!state.pending}
             onChange={e => presenter.acceptReview(e.target.checked)} /><span>He revisado los productos y el importe de efectivo exacto.</span></label>
-          <button type="button" className="confirm-button" disabled={!!state.busy || !!state.pending || !state.method || !state.reviewAccepted || !isTenderedSufficient}
+          <button type="button" className="confirm-button" disabled={!!state.busy || !!state.pending || state.ruleBlocked || !state.method || !state.reviewAccepted || !isTenderedSufficient}
             onClick={() => syncSale(presenter.confirm)}>Confirmar venta y efectivo</button>
           <p className="hint">La venta solo se mostrará confirmada después de verificar el resultado en Odoo.</p>
         </section>
@@ -144,7 +163,8 @@ export default function SalesPanel({ useCases, cart, discountCode, onLockChange,
       onCloseDetail={presenter.closeDetail} onRetryDetail={() => presenter.detail(state.detailId)} />}
     {view === 'operaciones' && <section className="card pending-panel" aria-label="Consulta de resultados inciertos">
       <p className="eyebrow">Consulta y conciliación</p>
-      {state.pending ? <><h2>Una operación necesita verificación</h2><p>Conserva este identificador. No repitas el cobro ni generes una venta nueva para resolverlo.</p>
+      {state.pending?.blocked ? <BlockedSaleNotice state={state} onRetry={() => presenter.retryBlocked()} onDiscard={() => presenter.discardBlocked()} />
+        : state.pending ? <><h2>Una operación necesita verificación</h2><p>Conserva este identificador. No repitas el cobro ni generes una venta nueva para resolverlo.</p>
         <p className="operation-id">{state.pending.operationId}</p>
         <button type="button" disabled={!!state.busy} onClick={presenter.reconcile}>Consultar operación pendiente</button></>
         : <div className="empty-state"><h2>No hay operaciones pendientes</h2><p>No hay resultados inciertos guardados para este operador.</p><a href="#venta">Volver a venta</a></div>}

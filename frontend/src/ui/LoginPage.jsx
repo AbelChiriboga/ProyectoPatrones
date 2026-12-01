@@ -1,21 +1,32 @@
 import { useState } from 'react';
 import loginBg from './login-bg.jpg';
 
+// Mensajes del login: intentos restantes (401) y cuenta bloqueada (423).
+export function describeLoginError(e) {
+  if (e?.locked || e?.status === 423) {
+    return { tone: 'notice-rejected', title: 'Cuenta bloqueada', message: e.message || 'Cuenta bloqueada por intentos fallidos. Solicite a un administrador que la desbloquee.' };
+  }
+  if (Number.isInteger(e?.remainingAttempts)) {
+    return { tone: e.remainingAttempts === 1 ? 'notice-warning' : 'notice-error', title: null, message: e.message };
+  }
+  return { tone: 'notice-error', title: null, message: e?.message ?? 'Ocurrió un error inesperado.' };
+}
+
 export default function LoginPage({ useCases, onLoggedIn }) {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
-  const [error, setError] = useState('');
+  const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
 
   const handleSubmit = async (event) => {
     event.preventDefault();
-    setError('');
+    setError(null);
     setLoading(true);
     try {
       onLoggedIn(await useCases.login(username, password));
     } catch (e) {
-      setError(e.message);
+      setError(describeLoginError(e));
     } finally {
       setLoading(false);
     }
@@ -95,7 +106,12 @@ export default function LoginPage({ useCases, onLoggedIn }) {
             </div>
           </div>
 
-          {error && <p className="notice notice-error" role="alert">{error}</p>}
+          {error && (
+            <div className={`notice ${error.tone}`} role="alert" data-testid="login-error">
+              {error.title && <strong>{error.title}</strong>}
+              <p>{error.message}</p>
+            </div>
+          )}
 
           <button type="submit" className="login-submit-btn" disabled={loading}>
             {loading ? 'Ingresando…' : 'Iniciar Sesión'}

@@ -40,7 +40,7 @@
 
 ---
 
-## 2. Reglas de Negocio (RN-01 a RN-08)
+## 2. Reglas de Negocio (RN-01 a RN-09)
 
 | ID | Regla | Estado | Patrón / Invariante | Evidencia de Código | Prueba Automatizada |
 |---|---|---|---|---|---|
@@ -52,6 +52,7 @@
 | **RN-06** | Venta confirmada es inmutable | Cumplido | Domain State Invariant | [Sale.cs](file:///d:/PATRONES DE SOTFWARE/ProyectoPatrones/backend/src/Pos.Domain/Sales/Sale.cs) (`EnsureEditable`) | `SaleTests.cs` |
 | **RN-07** | Pago exitoso solo tras verificar confirmación en Odoo | Cumplido | Two-Phase Order Reconciliation | [SaleWorkflow.cs](file:///d:/PATRONES DE SOTFWARE/ProyectoPatrones/backend/src/Pos.Application/Sales/SaleWorkflow.cs) (`StatusAsync` + `MatchesOperation`) | `SaleWorkflowTests.cs`, `sales.test.js` |
 | **RN-08** | Misma operación (`operationId`) no genera duplicados en Odoo | Cumplido | SHA-256 Payload Hash + Durable Claim Lock | [FileSaleOperationStore.cs](file:///d:/PATRONES DE SOTFWARE/ProyectoPatrones/backend/src/Pos.Infrastructure/Sales/FileSaleOperationStore.cs) | `SaleWorkflowTests.cs`, `ApiContractTests.cs` (`SaleFlow_FullEndToEnd_Register_ConfirmsSale_And_RepetitionIsIdempotent`, `SaleFlow_Register_AlteredPayloadWithSameOperationId_Returns409Conflict`) |
+| **RN-09** | Venta con número par de productos distintos agregados al detalle y total final mayor a 200 USD se bloquea con "Regla cumplida" (estado Bloqueado); solo se registra la misma operación tras el desbloqueo de un administrador en Odoo | Cumplido | Specification + Adapter (addon `pos_sale_approval`) + Fail Closed | `SaleRules.cs` (`EvenItemsOverAmountRule`), `SaleWorkflow.cs` (`EnsureApprovedAsync`), `OdooSaleApprovalGateway.cs`, `infra/odoo/addons/pos_sale_approval` | `EvenItemsOverAmountRuleTests.cs`, `SaleRuleWorkflowTests.cs`, `OdooSaleApprovalGatewayTests.cs`, `SaleRuleContractTests.cs`, `saleRule.test.jsx` |
 
 ---
 
